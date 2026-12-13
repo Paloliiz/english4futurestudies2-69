@@ -21,6 +21,10 @@ body {
 }
 main { width: 100%; max-width: 480px; padding: 20px; position: relative; }
 
+/* Top Status & Mute Bar */
+.mute-btn { position: absolute; top: 15px; left: 20px; font-size: 0.72rem; background: rgba(255,255,255,0.1); color: var(--text); padding: 6px 12px; border-radius: 12px; display: flex; align-items: center; gap: 6px; z-index: 50; border: 1px solid var(--border); backdrop-filter: blur(5px); cursor: pointer; transition: 0.2s; }
+.mute-btn:hover { background: rgba(255,255,255,0.18); }
+.mute-btn.muted { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
 .api-status { position: absolute; top: 15px; right: 20px; font-size: 0.7rem; background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 12px; display: flex; align-items: center; gap: 8px; z-index: 50; border: 1px solid var(--border); backdrop-filter: blur(5px); }
 .api-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); box-shadow: 0 0 8px var(--warning); }
 
@@ -69,7 +73,12 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 .helper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .helper-btn.active-buff { border-color: var(--ice); background: rgba(56,189,248,0.2); box-shadow: 0 0 10px rgba(56,189,248,0.4); }
 .helper-count { position: absolute; top: -6px; right: -4px; background: var(--primary); color: white; font-size: 0.65rem; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
-.item-toast { text-align: center; font-size: 0.8rem; min-height: 20px; margin-bottom: 8px; color: var(--ice); font-weight: 500; }
+.item-toast { text-align: center; font-size: 0.82rem; min-height: 22px; margin-bottom: 8px; color: var(--ice); font-weight: 500; }
+
+/* Wrong Answer Review Box */
+.review-box { background: rgba(0,0,0,0.3); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin: 12px 0; max-height: 280px; overflow-y: auto; text-align: left; }
+.review-item { padding: 10px; border-bottom: 1px solid var(--border); font-size: 0.82rem; line-height: 1.5; }
+.review-item:last-child { border-bottom: none; }
 
 .opt-grid { display: grid; gap: 12px; }
 .opt-btn { background: var(--card); border: 2px solid rgba(255,255,255,0.1); color: white; padding: 16px; border-radius: 16px; font-size: 1rem; text-align: left; cursor: pointer; transition: 0.2s; }
@@ -114,13 +123,17 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 <body>
 <main id="app">
   
+  <!-- ปุ่มเปิด/ปิดเสียง (มุมซ้ายบน) -->
+  <button class="mute-btn" id="btn-mute" onclick="toggleMute()">🔊 เปิดเสียง</button>
+
+  <!-- ป้ายสถานะ API (มุมขวาบน) -->
   <div class="api-status" id="api-status">
     <div class="api-dot" id="api-dot"></div>
     <span id="api-text">กำลังตรวจสอบ API...</span>
   </div>
 
   <!-- ================= LOBBY / LOGIN ================= -->
-  <div id="screen-login" class="panel" style="margin-top: 40px;">
+  <div id="screen-login" class="panel" style="margin-top: 45px;">
     <div style="text-align: center; font-size: 5rem; margin-bottom: 10px; filter: drop-shadow(0 0 15px var(--primary-glow));">🪐</div>
     <h1 class="title-grad">UNI-QUEST 2</h1>
     <p class="subtitle">วิชาภาษาอังกฤษเพื่อการศึกษาต่อ 2 (อ30212)</p>
@@ -136,7 +149,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
   </div>
 
   <!-- ================= DASHBOARD ================= -->
-  <div id="screen-dashboard" class="hidden" style="margin-top: 40px;">
+  <div id="screen-dashboard" class="hidden" style="margin-top: 45px;">
     <div class="panel" style="display:flex; gap:16px; align-items:center; padding-top: 38px;">
       <button class="btn-logout" onclick="playSound('click'); handleLogout();">🚪 ออกจากระบบ</button>
       <div class="avatar-frame" id="main-avatar">👶<div class="avatar-lvl" id="player-lvl">1</div></div>
@@ -165,7 +178,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
   </div>
 
   <!-- ================= QUEST BOARD ================= -->
-  <div id="screen-quests" class="hidden" style="margin-top: 40px;">
+  <div id="screen-quests" class="hidden" style="margin-top: 45px;">
     <div class="tab-container">
       <button class="tab-btn active" onclick="playSound('click'); switchQuestTab('main')">MAIN (หลัก)</button>
       <button class="tab-btn" onclick="playSound('click'); switchQuestTab('side')">SIDE (เสริม)</button>
@@ -246,7 +259,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
   </div>
 
   <!-- ================= MINI-GAME SCREEN ================= -->
-  <div id="screen-minigame" class="panel hidden" style="margin-top: 40px;">
+  <div id="screen-minigame" class="panel hidden" style="margin-top: 45px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <span id="mg-badge" class="quest-status qs-done">RELAX MODE</span>
       <button onclick="playSound('click'); switchNavTab('quests')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.85rem;">✕ ออก</button>
@@ -257,11 +270,12 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
   </div>
 
   <!-- ================= INVENTORY ================= -->
-  <div id="screen-inventory" class="hidden" style="margin-top: 40px;">
+  <div id="screen-inventory" class="hidden" style="margin-top: 45px;">
     <div class="tab-container">
       <button class="tab-btn active" onclick="playSound('click'); switchInvTab('rewards')">🎁 คลังรางวัล</button>
       <button class="tab-btn" onclick="playSound('click'); switchInvTab('mats')">📚 ทรัพยากร</button>
     </div>
+    <div style="text-align:right; font-size:0.72rem; color:var(--ice); margin:-10px 4px 10px 0;" id="cloud-sync-status">☁️ ซิงค์คลังกับ Cloud อัตโนมัติ</div>
     <div id="inv-rewards-view" class="item-grid"></div>
     
     <div id="inv-mats-view" class="hidden">
@@ -285,7 +299,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
   </div>
 
   <!-- ================= READ RESOURCE SCREEN ================= -->
-  <div id="screen-resource" class="panel hidden" style="margin-top: 40px;">
+  <div id="screen-resource" class="panel hidden" style="margin-top: 45px;">
     <h2 id="res-title" style="color:var(--primary); margin-top:0; margin-bottom: 5px;">Title</h2>
     <hr style="border: 1px solid var(--border); margin-bottom: 15px;">
     <div id="res-content" class="res-content-box" style="font-size:0.9rem; line-height:1.6; color:#cbd5e1; max-height:55vh; overflow-y:auto; padding-right:10px; margin-bottom:20px;"></div>
@@ -293,7 +307,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
   </div>
 
   <!-- ================= BATTLE SCREEN (ข้อสอบ) ================= -->
-  <div id="screen-game" class="hidden" style="margin-top: 40px;">
+  <div id="screen-game" class="hidden" style="margin-top: 45px;">
     <div style="display:flex; justify-content:space-between; align-items:center; background: rgba(30,41,59,0.8); padding: 12px 20px; border-radius: 16px; border: 1.5px solid var(--border); margin-bottom:14px;">
       <div style="display:flex; flex-direction:column; align-items:center;"><span style="font-size:0.7rem; color:var(--text-muted);">HP</span><span style="font-size:1.2rem; color:var(--danger);" id="hud-hp">❤️❤️❤️</span></div>
       <div style="display:flex; flex-direction:column; align-items:center;"><span style="font-size:0.7rem; color:var(--text-muted);">SCORE</span><span style="font-size:1.2rem; font-weight:700;" id="hud-score">0</span></div>
@@ -309,7 +323,6 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
       <div class="q-text" id="q-text" style="font-size:1.15rem; font-weight:600; line-height:1.5;">Question?</div>
     </div>
 
-    <!-- แถบไอเทมตัวช่วย 5 ชนิด -->
     <div id="item-toast" class="item-toast"></div>
     <div class="helper-bar">
       <button class="helper-btn" id="btn-item-glasses" onclick="useGlasses()"><span class="helper-count" id="cnt-glasses">0</span><span style="font-size:1.2rem;">👓</span><span>ตัดชอยส์</span></button>
@@ -323,14 +336,18 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
   </div>
 
   <!-- ================= END SCREEN & GACHA ================= -->
-  <div id="screen-end" class="panel hidden" style="margin-top: 40px;">
-    <h2 style="margin-bottom: 20px; color: var(--text-muted); text-align:center;">MISSION COMPLETE!</h2>
-    <div style="width: 120px; height: 120px; margin: 0 auto 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: bold; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white; box-shadow: 0 0 30px rgba(245,158,11,0.5);" id="end-rank">S</div>
-    <div style="text-align: center; margin-bottom: 15px;" id="end-pass-status"></div>
-    <div style="text-align: center; margin-bottom: 20px;">
-      <h1 style="font-size: 3rem; margin: 0;" id="end-score">0</h1>
-      <p style="font-size: 1.15rem;">ตอบถูก <b id="end-correct" style="color:var(--success)">0</b> จาก <span id="end-total">15</span> ข้อ</p>
+  <div id="screen-end" class="panel hidden" style="margin-top: 45px;">
+    <h2 style="margin-bottom: 16px; color: var(--text-muted); text-align:center;">MISSION COMPLETE!</h2>
+    <div style="width: 110px; height: 110px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3.8rem; font-weight: bold; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white; box-shadow: 0 0 30px rgba(245,158,11,0.5);" id="end-rank">S</div>
+    <div style="text-align: center; margin-bottom: 12px;" id="end-pass-status"></div>
+    <div style="text-align: center; margin-bottom: 16px;">
+      <h1 style="font-size: 2.8rem; margin: 0;" id="end-score">0</h1>
+      <p style="font-size: 1.1rem; margin: 4px 0;">ตอบถูก <b id="end-correct" style="color:var(--success)">0</b> จาก <span id="end-total">15</span> ข้อ</p>
     </div>
+
+    <!-- ปุ่มและกล่องสรุปข้อที่ตอบผิด -->
+    <button class="btn-quest hidden" id="btn-review-wrong" style="padding:10px; font-size:0.9rem; background: linear-gradient(180deg, #334155, #1e293b); box-shadow: 0 4px 0 #0f172a; margin-bottom:8px;" onclick="playSound('click'); toggleWrongReview()">📝 ดูข้อที่ตอบผิด</button>
+    <div id="wrong-review-box" class="review-box hidden"></div>
 
     <div class="gacha-card" id="gacha-area">
       <h3 style="margin: 0 0 10px 0; color:var(--warning);">🃏 โบนัสหลังจบเกม!</h3>
@@ -344,7 +361,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
   </div>
 
   <!-- ================= RANKING ================= -->
-  <div id="screen-ranking" class="hidden panel" style="margin-top: 40px;">
+  <div id="screen-ranking" class="hidden panel" style="margin-top: 45px;">
     <h2 style="color:var(--warning); text-align:center;">🏆 จัดอันดับ Top 5 (EXP รวม)</h2>
     <div id="rank-list" style="display:flex; flex-direction:column; gap:8px; margin-top:20px;"></div>
   </div>
@@ -388,25 +405,81 @@ let currentStudent = {
   avatar: "👶", unlockedAvatars: ["👶", "🧝‍♀️"],
   module1Passed: false, module2Passed: false, module3Passed: false, module4Passed: false
 };
-let activeModule = "M1"; 
+let activeModule = "M1";
+let isMuted = localStorage.getItem('uniquest_muted') === 'true';
 
 const $ = id => document.getElementById(id);
 const show = id => $(id)?.classList.remove('hidden');
 const hide = id => $(id)?.classList.add('hidden');
 
 window.onload = () => {
+  updateMuteUI();
   const dot = $("api-dot"); const txt = $("api-text");
   if (!SHEET_URL || SHEET_URL.trim() === "") {
     dot.style.background = "var(--warning)"; dot.style.boxShadow = "0 0 8px var(--warning)"; txt.innerText = "โหมดจำลอง";
   } else {
-    dot.style.background = "var(--success)"; dot.style.boxShadow = "0 0 8px var(--success)"; txt.innerText = "เชื่อมต่อระบบฐานข้อมูลสำเร็จ";
+    dot.style.background = "var(--success)"; dot.style.boxShadow = "0 0 8px var(--success)"; txt.innerText = "เชื่อมต่อฐานข้อมูลแล้ว";
   }
 };
 
-/* ================== ระบบบันทึกและโหลดคลังไอเทมถาวร ================== */
-function saveInventory() {
-  if (!currentStudent.id) return;
-  const invData = {
+/* ================== ระบบเปิด/ปิดเสียง (Mute Toggle) ================== */
+function updateMuteUI() {
+  const btn = $("btn-mute");
+  if (!btn) return;
+  if (isMuted) {
+    btn.innerText = "🔇 ปิดเสียง";
+    btn.classList.add("muted");
+  } else {
+    btn.innerText = "🔊 เปิดเสียง";
+    btn.classList.remove("muted");
+  }
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  localStorage.setItem('uniquest_muted', isMuted);
+  updateMuteUI();
+  if (!isMuted) playSound('click');
+}
+
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+function playSound(type) {
+  if (isMuted) return;
+  if (!audioCtx) audioCtx = new AudioContext();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination); const now = audioCtx.currentTime;
+  if (type === 'click') {
+    osc.type = 'sine'; osc.frequency.setValueAtTime(600, now); osc.frequency.exponentialRampToValueAtTime(300, now + 0.1);
+    gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+    osc.start(now); osc.stop(now + 0.1);
+  } else if (type === 'correct') {
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(600, now); osc.frequency.setValueAtTime(1200, now + 0.1); 
+    gain.gain.setValueAtTime(0.1, now); gain.gain.linearRampToValueAtTime(0, now + 0.3);
+    osc.start(now); osc.stop(now + 0.3);
+  } else if (type === 'wrong') {
+    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(150, now); osc.frequency.linearRampToValueAtTime(100, now + 0.3);
+    gain.gain.setValueAtTime(0.15, now); gain.gain.linearRampToValueAtTime(0, now + 0.3);
+    osc.start(now); osc.stop(now + 0.3);
+  } else if (type === 'victory') {
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+      o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.value = freq; const t = now + (i * 0.15);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.1, t + 0.05); g.gain.linearRampToValueAtTime(0, t + 0.5);
+      o.start(t); o.stop(t + 0.5);
+    });
+  } else if (type === 'gacha') {
+    osc.type = 'square'; osc.frequency.setValueAtTime(800, now); osc.frequency.exponentialRampToValueAtTime(1200, now + 0.4);
+    gain.gain.setValueAtTime(0.1, now); gain.gain.linearRampToValueAtTime(0, now + 0.5);
+    osc.start(now); osc.stop(now + 0.5);
+  }
+}
+
+/* ================== ระบบคลังไอเทม + Cloud Sync ================== */
+function getInventoryPayload() {
+  return {
     glasses: currentStudent.glasses,
     freeze: currentStudent.freeze,
     potion: currentStudent.potion,
@@ -415,25 +488,48 @@ function saveInventory() {
     avatar: currentStudent.avatar,
     unlockedAvatars: currentStudent.unlockedAvatars
   };
-  localStorage.setItem(`inv_${currentStudent.id}`, JSON.stringify(invData));
 }
 
-function loadInventory(stdId) {
-  const raw = localStorage.getItem(`inv_${stdId}`);
-  if (raw) {
-    try {
-      const d = JSON.parse(raw);
-      return {
-        glasses: typeof d.glasses === 'number' ? d.glasses : 1,
-        freeze: typeof d.freeze === 'number' ? d.freeze : 1,
-        potion: typeof d.potion === 'number' ? d.potion : 1,
-        shield: typeof d.shield === 'number' ? d.shield : 1,
-        swap: typeof d.swap === 'number' ? d.swap : 1,
-        avatar: d.avatar || "👶",
-        unlockedAvatars: Array.isArray(d.unlockedAvatars) && d.unlockedAvatars.length > 0 ? d.unlockedAvatars : ["👶", "🧝‍♀️"]
-      };
-    } catch (e) {}
+function parseInventoryObject(raw) {
+  if (!raw) return null;
+  try {
+    const d = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+    if (!d || typeof d !== 'object') return null;
+    return {
+      glasses: typeof d.glasses === 'number' ? d.glasses : 1,
+      freeze: typeof d.freeze === 'number' ? d.freeze : 1,
+      potion: typeof d.potion === 'number' ? d.potion : 1,
+      shield: typeof d.shield === 'number' ? d.shield : 1,
+      swap: typeof d.swap === 'number' ? d.swap : 1,
+      avatar: d.avatar || "👶",
+      unlockedAvatars: Array.isArray(d.unlockedAvatars) && d.unlockedAvatars.length > 0 ? d.unlockedAvatars : ["👶", "🧝‍♀️"]
+    };
+  } catch (e) { return null; }
+}
+
+function saveInventory() {
+  if (!currentStudent.id) return;
+  const invData = getInventoryPayload();
+  localStorage.setItem(`inv_${currentStudent.id}`, JSON.stringify(invData));
+
+  if (SHEET_URL && SHEET_URL.trim() !== "") {
+    const statusEl = $("cloud-sync-status");
+    if (statusEl) statusEl.innerText = "☁️ กำลังซิงค์คลังขึ้น Google Sheets...";
+    fetch(SHEET_URL, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "saveInventory", studentId: currentStudent.id, inventory: invData })
+    }).then(() => {
+      if (statusEl) statusEl.innerText = "☁️ ซิงค์คลังกับ Cloud ล่าสุดแล้ว ✓";
+    }).catch(() => {
+      if (statusEl) statusEl.innerText = "⚠️ บันทึกในเครื่องแล้ว (รอซิงค์ Cloud)";
+    });
   }
+}
+
+function loadLocalInventory(stdId) {
+  const parsed = parseInventoryObject(localStorage.getItem(`inv_${stdId}`));
+  if (parsed) return parsed;
   const oldAvatar = localStorage.getItem(`avatar_${stdId}`) || "👶";
   return { glasses: 1, freeze: 1, potion: 1, shield: 1, swap: 1, avatar: oldAvatar, unlockedAvatars: ["👶", "🧝‍♀️"] };
 }
@@ -496,41 +592,6 @@ function renderMissionTracker() {
   $("tracker-summary").innerText = `${passedCount} / ${MODULES_META.length} ด่าน (${pct}%)`;
   $("tracker-bar").style.width = `${pct}%`;
   listEl.innerHTML = html;
-}
-
-/* ================== ระบบเสียง ================== */
-const AudioContext = window.AudioContext || window.webkitAudioContext;
-let audioCtx;
-function playSound(type) {
-  if (!audioCtx) audioCtx = new AudioContext();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-  osc.connect(gain); gain.connect(audioCtx.destination); const now = audioCtx.currentTime;
-  if (type === 'click') {
-    osc.type = 'sine'; osc.frequency.setValueAtTime(600, now); osc.frequency.exponentialRampToValueAtTime(300, now + 0.1);
-    gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-    osc.start(now); osc.stop(now + 0.1);
-  } else if (type === 'correct') {
-    osc.type = 'triangle'; osc.frequency.setValueAtTime(600, now); osc.frequency.setValueAtTime(1200, now + 0.1); 
-    gain.gain.setValueAtTime(0.1, now); gain.gain.linearRampToValueAtTime(0, now + 0.3);
-    osc.start(now); osc.stop(now + 0.3);
-  } else if (type === 'wrong') {
-    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(150, now); osc.frequency.linearRampToValueAtTime(100, now + 0.3);
-    gain.gain.setValueAtTime(0.15, now); gain.gain.linearRampToValueAtTime(0, now + 0.3);
-    osc.start(now); osc.stop(now + 0.3);
-  } else if (type === 'victory') {
-    [523.25, 659.25, 783.99].forEach((freq, i) => {
-      const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
-      o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
-      o.frequency.value = freq; const t = now + (i * 0.15);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.1, t + 0.05); g.gain.linearRampToValueAtTime(0, t + 0.5);
-      o.start(t); o.stop(t + 0.5);
-    });
-  } else if (type === 'gacha') {
-    osc.type = 'square'; osc.frequency.setValueAtTime(800, now); osc.frequency.exponentialRampToValueAtTime(1200, now + 0.4);
-    gain.gain.setValueAtTime(0.1, now); gain.gain.linearRampToValueAtTime(0, now + 0.5);
-    osc.start(now); osc.stop(now + 0.5);
-  }
 }
 
 /* ================== ระบบ Level และอัปเดตหน้าจอ ================== */
@@ -675,11 +736,12 @@ function returnToDashboard() {
   }
   $("btn-submit").style.display = "none";
   $("submit-msg").classList.add("hidden");
+  hide('wrong-review-box');
   updatePlayerStats();
   switchNavTab('dashboard');
 }
 
-/* ================== ระบบล็อกอิน & ล็อกเอาต์ ================== */
+/* ================== ระบบล็อกอิน (พร้อม Cloud Sync) & ล็อกเอาต์ ================== */
 async function handleLogin() {
   const stdId = $("student-id").value.trim();
   const stdName = $("student-name").value.trim();
@@ -689,23 +751,30 @@ async function handleLogin() {
   btn.disabled = true; btn.innerText = "กำลังซิงค์ข้อมูล...";
 
   try {
-    const savedInv = loadInventory(stdId);
+    const localInv = loadLocalInventory(stdId);
 
     if (SHEET_URL && SHEET_URL.trim() !== "") {
       const response = await fetch(`${SHEET_URL}?action=getStudent&id=${stdId}&name=${encodeURIComponent(stdName)}`);
       const data = await response.json();
       if (!data.error) {
+        const cloudInv = parseInventoryObject(data.inventory);
+        const finalInv = cloudInv || localInv;
+
         currentStudent = { 
             id: data.id, name: data.name, cls: data.cls, score: data.score || 0, 
-            level: 1, title: "Novice Scholar 👶", ...savedInv,
+            level: 1, title: "Novice Scholar 👶", ...finalInv,
             module1Passed: !!data.module1Passed, module2Passed: !!data.module2Passed,
             module3Passed: !!data.module3Passed, module4Passed: !!data.module4Passed
         };
+
+        // อัปเดตแคชในเครื่อง หรือซิงค์ขึ้น Cloud หากในชีตยังว่างอยู่
+        localStorage.setItem(`inv_${currentStudent.id}`, JSON.stringify(getInventoryPayload()));
+        if (!cloudInv) saveInventory();
       } else throw new Error("ไม่พบชื่อในระบบ Google Sheets");
     } else {
       await new Promise(r => setTimeout(r, 600));
       currentStudent = {
-        id: stdId, name: stdName, cls: "6/1", score: 0, level: 1, title: "Novice Scholar 👶", ...savedInv,
+        id: stdId, name: stdName, cls: "6/1", score: 0, level: 1, title: "Novice Scholar 👶", ...localInv,
         module1Passed: localStorage.getItem(`passed_m1_${stdId}`) === 'true',
         module2Passed: localStorage.getItem(`passed_m2_${stdId}`) === 'true',
         module3Passed: localStorage.getItem(`passed_m3_${stdId}`) === 'true',
@@ -896,11 +965,13 @@ function drawMiniGameItem() {
 }
 
 /* ================== ระบบเกมหลัก & ไอเทมตัวช่วย 5 ชนิด ================== */
-let gameState = { questions: [], reserveQuestions: [], currentIdx: 0, hp: 3, score: 0, combo: 1, correctCount: 0, usedGlassesThisQ: false, timeFrozen: false, shieldActive: false };
+let gameState = { questions: [], reserveQuestions: [], wrongList: [], currentIdx: 0, hp: 3, score: 0, combo: 1, correctCount: 0, usedGlassesThisQ: false, timeFrozen: false, shieldActive: false };
 let timerInterval; let timeLeft = 15;
 
-function showItemToast(msg) {
-  $("item-toast").innerText = msg;
+function showItemToast(msg, color = "var(--ice)") {
+  const el = $("item-toast");
+  el.style.color = color;
+  el.innerText = msg;
 }
 
 function updateHelperBar() {
@@ -939,7 +1010,7 @@ async function startGame(mod) {
     const reserveQuestions = shuffledBank.slice(15).map(prep);
     
     gameState = {
-      questions: selectedQuestions, reserveQuestions,
+      questions: selectedQuestions, reserveQuestions, wrongList: [],
       currentIdx: 0, hp: 3, score: 0, combo: 1, correctCount: 0,
       usedGlassesThisQ: false, timeFrozen: false, shieldActive: false
     };
@@ -999,19 +1070,28 @@ function handleAnswer(selectedChoice, btnElement) {
     if(btnElement) btnElement.classList.add("correct");
     playSound('correct');
     gameState.score += 100 * gameState.combo; gameState.combo++; gameState.correctCount++;
+    showItemToast("✅ ถูกต้อง! เยี่ยมมาก", "var(--success)");
   } else {
     if(btnElement) btnElement.classList.add("wrong");
     document.querySelectorAll('.opt-btn').forEach(b => { if(b.innerText === q.a) b.classList.add("correct"); });
 
+    // บันทึกข้อที่ตอบผิดไว้ทบทวนท้ายเกม
+    gameState.wrongList.push({
+      q: q.q,
+      chosen: selectedChoice || "⏰ หมดเวลา",
+      correct: q.a
+    });
+
     if (gameState.shieldActive) {
       playSound('gacha');
       gameState.shieldActive = false;
-      showItemToast("🛡️ โล่กันพลาดทำงาน! ไม่เสีย HP และไม่หลุด Combo");
+      showItemToast(`🛡️ โล่กันพลาดทำงาน! (เฉลย: ${q.a})`, "var(--ice)");
     } else {
       playSound('wrong');
       document.getElementById("app").classList.add("shake-screen");
       setTimeout(() => document.getElementById("app").classList.remove("shake-screen"), 400);
       gameState.hp--; gameState.combo = 1;
+      showItemToast(`💡 เฉลย: ${q.a}`, "var(--warning)");
     }
   }
 
@@ -1019,7 +1099,7 @@ function handleAnswer(selectedChoice, btnElement) {
     gameState.currentIdx++;
     if(gameState.currentIdx < gameState.questions.length && gameState.hp > 0) renderQuestion();
     else endGame();
-  }, 1500);
+  }, 1700);
 }
 
 function useGlasses() {
@@ -1051,7 +1131,7 @@ function usePotion() {
   currentStudent.potion--;
   $("hud-hp").innerText = "❤️".repeat(gameState.hp) + "🖤".repeat(3 - gameState.hp);
   saveInventory(); renderInventory(); updateHelperBar();
-  playSound('victory'); showItemToast("❤️ ฟื้นฟูหัวใจ +1 ดวง!");
+  playSound('victory'); showItemToast("❤️ ฟื้นฟูหัวใจ +1 ดวง!", "var(--success)");
 }
 
 function useShield() {
@@ -1070,6 +1150,11 @@ function useSwap() {
   playSound('click');
   renderQuestion();
   showItemToast("⏭️ เปลี่ยนเป็นโจทย์ข้อใหม่เรียบร้อย!");
+}
+
+function toggleWrongReview() {
+  const box = $("wrong-review-box");
+  box.classList.toggle("hidden");
 }
 
 function isModulePassed(mod) {
@@ -1098,6 +1183,25 @@ function endGame() {
   } else {
     playSound('wrong');
     statusEl.innerHTML = `<span style="background: rgba(239,68,68,0.2); color: var(--danger); padding: 6px 16px; border-radius: 12px; font-weight: bold;">❌ ไม่ผ่านเกณฑ์ (ได้น้อยกว่า 10 หรือ HP หมด)</span>`;
+  }
+
+  // เตรียมกล่องทบทวนข้อที่ตอบผิด
+  const revBtn = $("btn-review-wrong");
+  const revBox = $("wrong-review-box");
+  hide('wrong-review-box');
+  if (gameState.wrongList.length > 0) {
+    revBtn.innerText = `📝 ดูข้อที่ตอบผิด (${gameState.wrongList.length} ข้อ)`;
+    show('btn-review-wrong');
+    revBox.innerHTML = gameState.wrongList.map((item, idx) => `
+      <div class="review-item">
+        <div style="color:#fff; margin-bottom:4px;"><b>${idx + 1}.</b> ${item.q}</div>
+        <div style="color:#fca5a5;">❌ ที่ตอบ: ${item.chosen}</div>
+        <div style="color:#6ee7b7;">✅ เฉลย: <b>${item.correct}</b></div>
+      </div>
+    `).join('');
+  } else {
+    hide('btn-review-wrong');
+    revBox.innerHTML = "";
   }
   
   let rank = "C"; let rankColor = "#ef4444"; 
@@ -1180,7 +1284,11 @@ async function submitScore() {
   }
 
   try {
-    const payload = { action: "submitScore", studentId: currentStudent.id, name: currentStudent.name, module: activeModule, score: gameState.score, correct: gameState.correctCount };
+    const payload = {
+      action: "submitScore", studentId: currentStudent.id, name: currentStudent.name,
+      module: activeModule, score: gameState.score, correct: gameState.correctCount,
+      inventory: getInventoryPayload()
+    };
     await fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
     $("submit-msg").innerText = "✅ บันทึกคะแนนลงระบบของครูเรียบร้อยแล้ว!";
     show('submit-msg');
