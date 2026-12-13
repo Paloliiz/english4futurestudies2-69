@@ -8,7 +8,7 @@
 <style>
 :root {
   --bg: #0b0f19; --card: #151a2e; --primary: #8b5cf6; --primary-glow: rgba(139, 92, 246, 0.4);
-  --secondary: #3b82f6; --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+  --secondary: #3b82f6; --success: #10b981; --danger: #ef4444; --warning: #f59e0b; --ice: #38bdf8;
   --text: #f8fafc; --text-muted: #64748b; --border: rgba(255, 255, 255, 0.08);
 }
 * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
@@ -24,7 +24,7 @@ main { width: 100%; max-width: 480px; padding: 20px; position: relative; }
 .api-status { position: absolute; top: 15px; right: 20px; font-size: 0.7rem; background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 12px; display: flex; align-items: center; gap: 8px; z-index: 50; border: 1px solid var(--border); backdrop-filter: blur(5px); }
 .api-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); box-shadow: 0 0 8px var(--warning); }
 
-.panel { background: var(--card); border-radius: 28px; padding: 24px; border: 1.5px solid var(--border); box-shadow: 0 12px 40px rgba(0,0,0,0.55); margin-bottom: 20px; }
+.panel { background: var(--card); border-radius: 28px; padding: 24px; border: 1.5px solid var(--border); box-shadow: 0 12px 40px rgba(0,0,0,0.55); margin-bottom: 20px; position: relative; }
 .title-grad { font-size: 2.2rem; font-weight: 700; background: linear-gradient(135deg, #a78bfa, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
 .subtitle { color: var(--text-muted); font-size: 0.9rem; text-align: center; margin-bottom: 24px; }
 .input-group { margin-bottom: 16px; text-align: left; }
@@ -36,22 +36,40 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 .btn-quest:active { transform: translateY(4px); box-shadow: 0 2px 0 #5b21b6, 0 4px 10px rgba(139, 92, 246, 0.3); }
 .btn-quest:disabled { background: #475569 !important; box-shadow: 0 6px 0 #1e293b !important; cursor: not-allowed; opacity: 0.6; }
 
-.avatar-frame { width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; border: 4px solid var(--warning); background: linear-gradient(135deg, #1e1b4b, #311042); box-shadow: 0 0 15px rgba(245, 158, 11, 0.3); position: relative; }
+.btn-logout { position: absolute; top: 14px; right: 16px; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); color: #fca5a5; padding: 4px 10px; border-radius: 10px; font-size: 0.72rem; cursor: pointer; transition: 0.2s; }
+.btn-logout:hover { background: rgba(239,68,68,0.25); color: white; }
+
+.avatar-frame { width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; border: 4px solid var(--warning); background: linear-gradient(135deg, #1e1b4b, #311042); box-shadow: 0 0 15px rgba(245, 158, 11, 0.3); position: relative; flex-shrink: 0; }
 .avatar-lvl { position: absolute; bottom: -5px; right: -5px; background: var(--primary); color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid var(--card); }
 .exp-bar-bg { background: rgba(255,255,255,0.05); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 6px; border: 1.5px solid var(--border); }
-.exp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); width: 45%; }
+.exp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); width: 0%; transition: width 0.4s; }
+
+/* Mission Progress Tracker */
+.tracker-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; }
+.tracker-go { background: rgba(139,92,246,0.2); border: 1px solid var(--primary); color: #ddd6fe; padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; cursor: pointer; font-weight: 600; }
+.tracker-go:hover { background: var(--primary); color: white; }
+
 .tab-container { display: flex; background: rgba(0,0,0,0.25); padding: 5px; border-radius: 14px; margin-bottom: 20px; border: 1.5px solid var(--border); }
 .tab-btn { flex: 1; padding: 8px; background: none; border: none; color: var(--text-muted); font-weight: 600; cursor: pointer; border-radius: 10px; transition: 0.25s; font-size: 0.9rem; }
 .tab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 12px var(--primary-glow); }
 
 .quest-card { background: rgba(255,255,255,0.02); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
-.quest-status { font-size: 0.75rem; font-weight: bold; text-transform: uppercase; padding: 4px 10px; border-radius: 8px; }
+.quest-status { font-size: 0.72rem; font-weight: bold; text-transform: uppercase; padding: 4px 10px; border-radius: 8px; }
 .qs-pending { background: rgba(245,158,11,0.15); color: var(--warning); border: 1px solid var(--warning); }
 .qs-done { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid var(--success); }
 
 .item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-.item-card { background: rgba(255,255,255,0.02); border: 1.5px solid var(--border); border-radius: 20px; padding: 16px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
-.item-icon { font-size: 2.2rem; margin-bottom: 8px; }
+.item-card { background: rgba(255,255,255,0.02); border: 1.5px solid var(--border); border-radius: 20px; padding: 14px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+.item-icon { font-size: 2rem; margin-bottom: 6px; }
+
+/* Battle Helper Bar */
+.helper-bar { display: flex; gap: 6px; justify-content: space-between; margin-bottom: 12px; }
+.helper-btn { flex: 1; background: rgba(30,41,59,0.85); border: 1.5px solid var(--border); color: white; padding: 8px 4px; border-radius: 12px; font-size: 0.7rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: 0.2s; position: relative; }
+.helper-btn:hover:not(:disabled) { border-color: var(--primary); background: rgba(139,92,246,0.2); }
+.helper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.helper-btn.active-buff { border-color: var(--ice); background: rgba(56,189,248,0.2); box-shadow: 0 0 10px rgba(56,189,248,0.4); }
+.helper-count { position: absolute; top: -6px; right: -4px; background: var(--primary); color: white; font-size: 0.65rem; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+.item-toast { text-align: center; font-size: 0.8rem; min-height: 20px; margin-bottom: 8px; color: var(--ice); font-weight: 500; }
 
 .opt-grid { display: grid; gap: 12px; }
 .opt-btn { background: var(--card); border: 2px solid rgba(255,255,255,0.1); color: white; padding: 16px; border-radius: 16px; font-size: 1rem; text-align: left; cursor: pointer; transition: 0.2s; }
@@ -119,10 +137,11 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 
   <!-- ================= DASHBOARD ================= -->
   <div id="screen-dashboard" class="hidden" style="margin-top: 40px;">
-    <div class="panel" style="display:flex; gap:16px; align-items:center;">
+    <div class="panel" style="display:flex; gap:16px; align-items:center; padding-top: 38px;">
+      <button class="btn-logout" onclick="playSound('click'); handleLogout();">🚪 ออกจากระบบ</button>
       <div class="avatar-frame" id="main-avatar">👶<div class="avatar-lvl" id="player-lvl">1</div></div>
       <div style="flex:1;">
-        <h3 id="player-name-txt" style="margin:0; font-size:1.25rem; color:#fff;">ชื่อนักเรียน</h3>
+        <h3 id="player-name-txt" style="margin:0; font-size:1.2rem; color:#fff;">ชื่อนักเรียน</h3>
         <p style="margin:4px 0; font-size:0.85rem; color:var(--text-muted);">ฉายา: <b style="color:var(--warning)" id="player-title">Novice Scholar 👶</b></p>
         <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted); margin-top:5px;">
           <span>EXP รวม</span>
@@ -131,13 +150,17 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
         <div class="exp-bar-bg"><div class="exp-bar-fill" id="exp-bar-fill"></div></div>
       </div>
     </div>
-    <div class="panel" style="border-color: rgba(245, 158, 11, 0.3); background: linear-gradient(135deg, rgba(245,158,11,0.05), transparent);">
-      <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-        <span style="color:var(--warning); font-weight:600; font-size:0.95rem;">⚠️ ประกาศภารกิจใหม่</span>
-        <span class="quest-status qs-pending" style="font-size:0.6rem;">NEW</span>
+
+    <!-- Mission Progress Tracker -->
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:1rem; color:#fff;">📋 แทร็กติดตามภารกิจ</h3>
+        <span id="tracker-summary" style="font-size:0.8rem; font-weight:700; color:var(--success);">0 / 4 ด่าน (0%)</span>
       </div>
-      <h3 style="margin:0 0 6px 0; font-size:1.1rem;">มินิเกมล่าไอเทมเปิดแล้ว! 🎁</h3>
-      <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">ไปที่แท็บ <b>ภารกิจ → SIDE (เสริม)</b> เพื่อเล่นมินิเกมชิลๆ ไม่จับเวลา ลุ้นรับแว่นตาและสกินลับเข้าคลังสะสม</p>
+      <div class="exp-bar-bg" style="height:10px; margin-bottom:14px;">
+        <div class="exp-bar-fill" id="tracker-bar" style="background: linear-gradient(90deg, var(--success), #34d399); width:0%;"></div>
+      </div>
+      <div id="tracker-list"></div>
     </div>
   </div>
 
@@ -239,7 +262,6 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
       <button class="tab-btn active" onclick="playSound('click'); switchInvTab('rewards')">🎁 คลังรางวัล</button>
       <button class="tab-btn" onclick="playSound('click'); switchInvTab('mats')">📚 ทรัพยากร</button>
     </div>
-    <!-- เรนเดอร์แบบไดนามิกจากข้อมูลที่บันทึกไว้ -->
     <div id="inv-rewards-view" class="item-grid"></div>
     
     <div id="inv-mats-view" class="hidden">
@@ -272,7 +294,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 
   <!-- ================= BATTLE SCREEN (ข้อสอบ) ================= -->
   <div id="screen-game" class="hidden" style="margin-top: 40px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; background: rgba(30,41,59,0.8); padding: 12px 20px; border-radius: 16px; border: 1.5px solid var(--border); margin-bottom:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; background: rgba(30,41,59,0.8); padding: 12px 20px; border-radius: 16px; border: 1.5px solid var(--border); margin-bottom:14px;">
       <div style="display:flex; flex-direction:column; align-items:center;"><span style="font-size:0.7rem; color:var(--text-muted);">HP</span><span style="font-size:1.2rem; color:var(--danger);" id="hud-hp">❤️❤️❤️</span></div>
       <div style="display:flex; flex-direction:column; align-items:center;"><span style="font-size:0.7rem; color:var(--text-muted);">SCORE</span><span style="font-size:1.2rem; font-weight:700;" id="hud-score">0</span></div>
       <div style="display:flex; flex-direction:column; align-items:center;"><span style="font-size:0.7rem; color:var(--text-muted);">COMBO</span><span style="font-size:1.2rem; font-weight:700; color:var(--warning);" id="hud-combo">x1</span></div>
@@ -287,11 +309,16 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
       <div class="q-text" id="q-text" style="font-size:1.15rem; font-weight:600; line-height:1.5;">Question?</div>
     </div>
 
-    <div style="text-align: right; margin-bottom: 15px;">
-      <button id="btn-use-glasses" style="background: rgba(139, 92, 246, 0.2); border: 1px solid var(--primary); color: white; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer;" onclick="playSound('click'); useGlasses()">
-        👓 ใช้แว่นตาตัดชอยส์ผิด
-      </button>
+    <!-- แถบไอเทมตัวช่วย 5 ชนิด -->
+    <div id="item-toast" class="item-toast"></div>
+    <div class="helper-bar">
+      <button class="helper-btn" id="btn-item-glasses" onclick="useGlasses()"><span class="helper-count" id="cnt-glasses">0</span><span style="font-size:1.2rem;">👓</span><span>ตัดชอยส์</span></button>
+      <button class="helper-btn" id="btn-item-freeze" onclick="useFreeze()"><span class="helper-count" id="cnt-freeze">0</span><span style="font-size:1.2rem;">⏳</span><span>หยุดเวลา</span></button>
+      <button class="helper-btn" id="btn-item-potion" onclick="usePotion()"><span class="helper-count" id="cnt-potion">0</span><span style="font-size:1.2rem;">❤️</span><span>เพิ่มเลือด</span></button>
+      <button class="helper-btn" id="btn-item-shield" onclick="useShield()"><span class="helper-count" id="cnt-shield">0</span><span style="font-size:1.2rem;">🛡️</span><span>โล่กันพลาด</span></button>
+      <button class="helper-btn" id="btn-item-swap" onclick="useSwap()"><span class="helper-count" id="cnt-swap">0</span><span style="font-size:1.2rem;">⏭️</span><span>เปลี่ยนข้อ</span></button>
     </div>
+
     <div class="opt-grid" id="opt-container"></div>
   </div>
 
@@ -307,7 +334,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 
     <div class="gacha-card" id="gacha-area">
       <h3 style="margin: 0 0 10px 0; color:var(--warning);">🃏 โบนัสหลังจบเกม!</h3>
-      <p style="font-size: 0.8rem; color: #cbd5e1; margin-bottom:15px;">ลุ้นรับ EXP เพิ่ม, ไอเทมแว่นตา, หรือโดนหักคะแนน...</p>
+      <p style="font-size: 0.8rem; color: #cbd5e1; margin-bottom:15px;">ลุ้นรับ EXP เพิ่ม, ไอเทมตัวช่วย, หรือสกินลับ...</p>
       <button class="btn-quest" style="margin:0; padding:10px; background:linear-gradient(180deg, #f59e0b, #d97706); box-shadow:0 6px 0 #b45309;" onclick="playSound('click'); drawGacha()">👉 กดเพื่อเปิดไพ่เสี่ยงดวง</button>
     </div>
 
@@ -342,6 +369,13 @@ const JSON_URLS = {
 };
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxOknhio71rK1NiESL2JLzQTt-qLfArXUZl4y4e8vhwtuFa8UuBrwKU4BID6Wn--ZueSw/exec"; 
 
+const MODULES_META = [
+  { key: "M1", prop: "module1Passed", name: "Module 1: University Gateway" },
+  { key: "M2", prop: "module2Passed", name: "Module 2: Skimming & Scanning" },
+  { key: "M3", prop: "module3Passed", name: "Module 3: Understanding Paragraphs" },
+  { key: "M4", prop: "module4Passed", name: "Module 4: Connecting Ideas" }
+];
+
 const SKIN_NAMES = {
   "👶": "นักเรียนฝึกหัด", "🧝‍♀️": "นักรบเอลฟ์", "👽": "เอเลี่ยน",
   "👻": "วิญญาณ", "🦊": "จิ้งจอกเจ้าปัญญา", "🐱": "แมวน้อยนักอ่าน",
@@ -350,7 +384,8 @@ const SKIN_NAMES = {
 
 let currentStudent = {
   id: "", name: "", cls: "6/1", score: 0, level: 1, title: "Novice Scholar 👶",
-  glasses: 1, avatar: "👶", unlockedAvatars: ["👶", "🧝‍♀️"],
+  glasses: 1, freeze: 1, potion: 1, shield: 1, swap: 1,
+  avatar: "👶", unlockedAvatars: ["👶", "🧝‍♀️"],
   module1Passed: false, module2Passed: false, module3Passed: false, module4Passed: false
 };
 let activeModule = "M1"; 
@@ -373,6 +408,10 @@ function saveInventory() {
   if (!currentStudent.id) return;
   const invData = {
     glasses: currentStudent.glasses,
+    freeze: currentStudent.freeze,
+    potion: currentStudent.potion,
+    shield: currentStudent.shield,
+    swap: currentStudent.swap,
     avatar: currentStudent.avatar,
     unlockedAvatars: currentStudent.unlockedAvatars
   };
@@ -383,41 +422,80 @@ function loadInventory(stdId) {
   const raw = localStorage.getItem(`inv_${stdId}`);
   if (raw) {
     try {
-      const data = JSON.parse(raw);
+      const d = JSON.parse(raw);
       return {
-        glasses: typeof data.glasses === 'number' ? data.glasses : 1,
-        avatar: data.avatar || "👶",
-        unlockedAvatars: Array.isArray(data.unlockedAvatars) && data.unlockedAvatars.length > 0 ? data.unlockedAvatars : ["👶", "🧝‍♀️"]
+        glasses: typeof d.glasses === 'number' ? d.glasses : 1,
+        freeze: typeof d.freeze === 'number' ? d.freeze : 1,
+        potion: typeof d.potion === 'number' ? d.potion : 1,
+        shield: typeof d.shield === 'number' ? d.shield : 1,
+        swap: typeof d.swap === 'number' ? d.swap : 1,
+        avatar: d.avatar || "👶",
+        unlockedAvatars: Array.isArray(d.unlockedAvatars) && d.unlockedAvatars.length > 0 ? d.unlockedAvatars : ["👶", "🧝‍♀️"]
       };
     } catch (e) {}
   }
   const oldAvatar = localStorage.getItem(`avatar_${stdId}`) || "👶";
-  return { glasses: 1, avatar: oldAvatar, unlockedAvatars: ["👶", "🧝‍♀️"] };
+  return { glasses: 1, freeze: 1, potion: 1, shield: 1, swap: 1, avatar: oldAvatar, unlockedAvatars: ["👶", "🧝‍♀️"] };
 }
 
 function renderInventory() {
   const container = $("inv-rewards-view");
   if (!container) return;
-  let html = `
+  const helpers = [
+    { icon: "👓", name: "แว่นตานักปราชญ์", desc: "ตัดชอยส์ผิด 1 ข้อ", count: currentStudent.glasses },
+    { icon: "⏳", name: "นาฬิกาหยุดเวลา", desc: "หยุดเวลาในข้อนั้น", count: currentStudent.freeze },
+    { icon: "❤️", name: "น้ำยาเพิ่มเลือด", desc: "ฟื้นฟู HP +1 ดวง", count: currentStudent.potion },
+    { icon: "🛡️", name: "โล่กันพลาด", desc: "ตอบผิดไม่เสีย HP/Combo", count: currentStudent.shield },
+    { icon: "⏭️", name: "บัตรเปลี่ยนโจทย์", desc: "สุ่มโจทย์ข้อใหม่แทน", count: currentStudent.swap }
+  ];
+  let html = helpers.map(h => `
     <div class="item-card">
-      <div class="item-icon">👓</div>
-      <h4 style="margin:0 0 4px 0; font-size:0.95rem;">แว่นตานักปราชญ์</h4>
-      <p style="margin:0 0 10px 0; font-size:0.75rem; color:var(--text-muted);">มี <span id="item-glasses-count" style="color:var(--success); font-weight:bold;">${currentStudent.glasses}</span> ชิ้น (ใช้ในห้องสอบ)</p>
+      <div class="item-icon">${h.icon}</div>
+      <h4 style="margin:0 0 4px 0; font-size:0.9rem;">${h.name}</h4>
+      <p style="margin:0; font-size:0.72rem; color:var(--text-muted);">${h.desc}<br>มี <b style="color:var(--success);">${h.count}</b> ชิ้น</p>
     </div>
-  `;
+  `).join('');
+
   currentStudent.unlockedAvatars.forEach(emoji => {
     const isEquipped = currentStudent.avatar === emoji;
     const label = SKIN_NAMES[emoji] || `สกิน ${emoji}`;
     html += `
       <div class="item-card" style="${isEquipped ? 'border-color: var(--success);' : ''}">
         <div class="item-icon">${emoji}</div>
-        <h4 style="margin:0 0 4px 0; font-size:0.95rem;">${label}</h4>
-        <p style="margin:0 0 10px 0; font-size:0.75rem; color:var(--text-muted);">${isEquipped ? 'กำลังสวมใส่' : 'สกินสะสม'}</p>
-        <button class="btn-quest" style="padding:5px 10px; font-size:0.75rem; margin:0; ${isEquipped ? 'background:#475569;' : ''}" ${isEquipped ? 'disabled' : ''} onclick="playSound('click'); equipAvatar('${emoji}')">${isEquipped ? 'สวมใส่อยู่ ✓' : 'สวมใส่'}</button>
+        <h4 style="margin:0 0 4px 0; font-size:0.9rem;">${label}</h4>
+        <p style="margin:0 0 8px 0; font-size:0.72rem; color:var(--text-muted);">${isEquipped ? 'กำลังสวมใส่' : 'สกินสะสม'}</p>
+        <button class="btn-quest" style="padding:5px 10px; font-size:0.72rem; margin:0; ${isEquipped ? 'background:#475569;' : ''}" ${isEquipped ? 'disabled' : ''} onclick="playSound('click'); equipAvatar('${emoji}')">${isEquipped ? 'สวมใส่อยู่ ✓' : 'สวมใส่'}</button>
       </div>
     `;
   });
   container.innerHTML = html;
+}
+
+/* ================== แทร็กติดตามภารกิจ (Dashboard) ================== */
+function renderMissionTracker() {
+  const listEl = $("tracker-list");
+  if (!listEl) return;
+  let passedCount = 0;
+  let html = "";
+
+  MODULES_META.forEach(m => {
+    const passed = !!currentStudent[m.prop];
+    if (passed) passedCount++;
+    html += `
+      <div class="tracker-row">
+        <div style="font-size:0.82rem; font-weight:500;">${passed ? '✅' : '⏳'} ${m.name}</div>
+        ${passed
+          ? `<span class="quest-status qs-done" style="font-size:0.65rem;">ผ่านแล้ว</span>`
+          : `<button class="tracker-go" onclick="playSound('click'); startGame('${m.key}')">ไปทำเลย →</button>`
+        }
+      </div>
+    `;
+  });
+
+  const pct = Math.round((passedCount / MODULES_META.length) * 100);
+  $("tracker-summary").innerText = `${passedCount} / ${MODULES_META.length} ด่าน (${pct}%)`;
+  $("tracker-bar").style.width = `${pct}%`;
+  listEl.innerHTML = html;
 }
 
 /* ================== ระบบเสียง ================== */
@@ -485,6 +563,7 @@ function updatePlayerStats() {
   $("player-exp").innerText = `${score} EXP`; $("exp-bar-fill").style.width = `${progress}%`;
   
   renderInventory();
+  renderMissionTracker();
   updateModuleButton(1, currentStudent.module1Passed, "linear-gradient(180deg, var(--primary), #7c3aed)");
   updateModuleButton(2, currentStudent.module2Passed, "linear-gradient(180deg, var(--secondary), #2563eb)");
   updateModuleButton(3, currentStudent.module3Passed, "linear-gradient(180deg, #10b981, #059669)");
@@ -497,7 +576,7 @@ function switchNavTab(tab) {
   const targetNav = document.querySelector(`.nav-item[onclick*="switchNavTab('${tab}')"]`);
   if(targetNav) targetNav.classList.add('active');
   
-  ['dashboard', 'quests', 'inventory', 'ranking', 'game', 'end', 'resource', 'minigame'].forEach(name => hide('screen-' + name));
+  ['dashboard', 'quests', 'inventory', 'ranking', 'game', 'end', 'resource', 'minigame', 'login'].forEach(name => hide('screen-' + name));
   show('screen-' + tab);
   
   if(tab === 'game' || tab === 'login' || tab === 'end' || tab === 'minigame') hide('bottom-bar');
@@ -522,21 +601,15 @@ function openResource(mod) {
     $("res-content").innerHTML = `
       <h4>📌 Vocabulary (คำศัพท์สถานที่/การเรียน)</h4>
       <ul>
-        <li><b>Dormitory:</b> หอพักนักศึกษา</li>
-        <li><b>Tuition fee:</b> ค่าเล่าเรียน</li>
-        <li><b>Deadline:</b> กำหนดส่งงาน</li>
-        <li><b>Campus:</b> วิทยาเขต</li>
-        <li><b>Major:</b> วิชาเอก</li>
-        <li><b>Scholarship:</b> ทุนการศึกษา</li>
-        <li><b>Library:</b> ห้องสมุด</li>
-        <li><b>Degree:</b> ปริญญา</li>
+        <li><b>Dormitory:</b> หอพักนักศึกษา</li><li><b>Tuition fee:</b> ค่าเล่าเรียน</li>
+        <li><b>Deadline:</b> กำหนดส่งงาน</li><li><b>Campus:</b> วิทยาเขต</li>
+        <li><b>Major:</b> วิชาเอก</li><li><b>Scholarship:</b> ทุนการศึกษา</li>
+        <li><b>Library:</b> ห้องสมุด</li><li><b>Degree:</b> ปริญญา</li>
       </ul>
       <h4>📌 Collocations (คำปรากฏร่วม)</h4>
       <ul>
-        <li><b>Meet the deadline:</b> ส่งงานทันกำหนด</li>
-        <li><b>Apply for a scholarship:</b> สมัครทุนการศึกษา</li>
-        <li><b>Submit an assignment:</b> ส่งงาน</li>
-        <li><b>Register for a course:</b> ลงทะเบียนรายวิชา</li>
+        <li><b>Meet the deadline:</b> ส่งงานทันกำหนด</li><li><b>Apply for a scholarship:</b> สมัครทุนการศึกษา</li>
+        <li><b>Submit an assignment:</b> ส่งงาน</li><li><b>Register for a course:</b> ลงทะเบียนรายวิชา</li>
         <li><b>Join a club:</b> เข้าร่วมชมรม</li>
       </ul>
     `;
@@ -545,16 +618,10 @@ function openResource(mod) {
     $("res-content").innerHTML = `
       <h4>📌 Skimming (การอ่านแบบกวาดตา)</h4>
       <p>คือการอ่านอย่างรวดเร็วเพื่อหา <b>"ใจความสำคัญ (Main Idea)"</b> ของเรื่อง โดยไม่ต้องอ่านทุกตัวอักษร</p>
-      <ul>
-        <li>อ่านชื่อเรื่อง (Title) และหัวข้อย่อย</li>
-        <li>อ่านประโยคแรก (Topic Sentence) หรือประโยคสุดท้ายของย่อหน้า</li>
-      </ul>
+      <ul><li>อ่านชื่อเรื่อง (Title) และหัวข้อย่อย</li><li>อ่านประโยคแรก (Topic Sentence) หรือประโยคสุดท้ายของย่อหน้า</li></ul>
       <h4>📌 Scanning (การอ่านแบบเฉพาะเจาะจง)</h4>
       <p>คือการกวาดสายตาเพื่อหา <b>"ข้อมูลเฉพาะ (Specific Details)"</b> เพื่อนำไปตอบคำถามทันที</p>
-      <ul>
-        <li>หาตัวเลข: มองหาตัวเลข 0-9, ปี ค.ศ., เวลา, ราคา</li>
-        <li>หาชื่อเฉพาะ: มองหาคำที่ขึ้นต้นด้วย <b>ตัวพิมพ์ใหญ่ (Capital Letters)</b></li>
-      </ul>
+      <ul><li>หาตัวเลข: มองหาตัวเลข 0-9, ปี ค.ศ., เวลา, ราคา</li><li>หาชื่อเฉพาะ: มองหาคำที่ขึ้นต้นด้วย <b>ตัวพิมพ์ใหญ่ (Capital Letters)</b></li></ul>
     `;
   } else if (mod === 'M3') {
     $("res-title").innerText = "📓 สรุปบทเรียน Module 3";
@@ -603,17 +670,16 @@ function returnToDashboard() {
   const gacha = $("gacha-area");
   if(gacha) {
      gacha.className = "gacha-card";
-     gacha.innerHTML = `<h3 style="margin: 0 0 10px 0; color:var(--warning);">🃏 โบนัสหลังจบเกม!</h3><p style="font-size: 0.8rem; color: #cbd5e1; margin-bottom:15px;">ลุ้นรับ EXP เพิ่ม, ไอเทมแว่นตา, หรือโดนหักคะแนน...</p><button class="btn-quest" style="margin:0; padding:10px; background:linear-gradient(180deg, #f59e0b, #d97706);" onclick="playSound('click'); drawGacha()">👉 กดเพื่อเปิดไพ่เสี่ยงดวง</button>`;
+     gacha.innerHTML = `<h3 style="margin: 0 0 10px 0; color:var(--warning);">🃏 โบนัสหลังจบเกม!</h3><p style="font-size: 0.8rem; color: #cbd5e1; margin-bottom:15px;">ลุ้นรับ EXP เพิ่ม, ไอเทมตัวช่วย, หรือสกินลับ...</p><button class="btn-quest" style="margin:0; padding:10px; background:linear-gradient(180deg, #f59e0b, #d97706);" onclick="playSound('click'); drawGacha()">👉 กดเพื่อเปิดไพ่เสี่ยงดวง</button>`;
      gacha.style.display = "block";
   }
   $("btn-submit").style.display = "none";
   $("submit-msg").classList.add("hidden");
-  
   updatePlayerStats();
   switchNavTab('dashboard');
 }
 
-/* ================== ระบบล็อกอิน ================== */
+/* ================== ระบบล็อกอิน & ล็อกเอาต์ ================== */
 async function handleLogin() {
   const stdId = $("student-id").value.trim();
   const stdName = $("student-name").value.trim();
@@ -631,21 +697,15 @@ async function handleLogin() {
       if (!data.error) {
         currentStudent = { 
             id: data.id, name: data.name, cls: data.cls, score: data.score || 0, 
-            level: 1, title: "Novice Scholar 👶",
-            glasses: savedInv.glasses,
-            avatar: savedInv.avatar,
-            unlockedAvatars: savedInv.unlockedAvatars,
-            module1Passed: !!data.module1Passed,
-            module2Passed: !!data.module2Passed,
-            module3Passed: !!data.module3Passed,
-            module4Passed: !!data.module4Passed
+            level: 1, title: "Novice Scholar 👶", ...savedInv,
+            module1Passed: !!data.module1Passed, module2Passed: !!data.module2Passed,
+            module3Passed: !!data.module3Passed, module4Passed: !!data.module4Passed
         };
       } else throw new Error("ไม่พบชื่อในระบบ Google Sheets");
     } else {
-      await new Promise(r => setTimeout(r, 800));
+      await new Promise(r => setTimeout(r, 600));
       currentStudent = {
-        id: stdId, name: stdName, cls: "6/1", score: 0, level: 1, title: "Novice Scholar 👶",
-        glasses: savedInv.glasses, avatar: savedInv.avatar, unlockedAvatars: savedInv.unlockedAvatars,
+        id: stdId, name: stdName, cls: "6/1", score: 0, level: 1, title: "Novice Scholar 👶", ...savedInv,
         module1Passed: localStorage.getItem(`passed_m1_${stdId}`) === 'true',
         module2Passed: localStorage.getItem(`passed_m2_${stdId}`) === 'true',
         module3Passed: localStorage.getItem(`passed_m3_${stdId}`) === 'true',
@@ -655,29 +715,32 @@ async function handleLogin() {
 
     $("player-name-txt").innerText = `${currentStudent.name} (ม.${currentStudent.cls})`;
     updatePlayerStats(); 
-    hide('screen-login'); switchNavTab('dashboard');
+    switchNavTab('dashboard');
   } catch (error) {
     alert("❌ ข้อมูลไม่ถูกต้อง หรือระบบขัดข้อง: " + error.message);
+  } finally {
     btn.disabled = false; btn.innerText = "เริ่มการเดินทาง ⚔️";
   }
+}
+
+function handleLogout() {
+  if (!confirm("ต้องการออกจากระบบเพื่อเปลี่ยนผู้ใช้งานใช่หรือไม่?")) return;
+  clearInterval(timerInterval);
+  $("student-id").value = "";
+  $("student-name").value = "";
+  switchNavTab('login');
 }
 
 /* ================== RELAX MINI-GAMES (SIDE QUESTS) ================== */
 const shuffleArray = (array) => [...array].sort(() => Math.random() - 0.5);
 
 const MATCH_POOL = [
-  { l: "dormitory", r: "หอพักนักศึกษา" },
-  { l: "tuition fee", r: "ค่าเล่าเรียน" },
-  { l: "scholarship", r: "ทุนการศึกษา" },
-  { l: "meet ...", r: "the deadline" },
-  { l: "submit ...", r: "an assignment" },
-  { l: "apply for ...", r: "a scholarship" },
-  { l: "join ...", r: "a club" },
-  { l: "register for ...", r: "a course" },
-  { l: "Skimming", r: "อ่านหาใจความหลัก" },
-  { l: "Scanning", r: "อ่านหาข้อมูลเฉพาะ" }
+  { l: "dormitory", r: "หอพักนักศึกษา" }, { l: "tuition fee", r: "ค่าเล่าเรียน" },
+  { l: "scholarship", r: "ทุนการศึกษา" }, { l: "meet ...", r: "the deadline" },
+  { l: "submit ...", r: "an assignment" }, { l: "apply for ...", r: "a scholarship" },
+  { l: "join ...", r: "a club" }, { l: "register for ...", r: "a course" },
+  { l: "Skimming", r: "อ่านหาใจความหลัก" }, { l: "Scanning", r: "อ่านหาข้อมูลเฉพาะ" }
 ];
-
 const SCRAMBLE_POOL = [
   { hint: "ขอให้ครูพูดซ้ำ (บทที่ 6)", words: ["Can", "you", "repeat", "that,", "please?"] },
   { hint: "บอกว่าไม่เข้าใจ (บทที่ 6)", words: ["Sorry,", "I", "don't", "understand."] },
@@ -686,7 +749,6 @@ const SCRAMBLE_POOL = [
   { hint: "ขั้นตอนแรกของการต้มน้ำ (บทที่ 4)", words: ["First,", "boil", "the", "water."] },
   { hint: "เชื่อมเหตุและผลด้วย so (บทที่ 4)", words: ["He", "was", "sick,", "so", "he", "stayed", "home."] }
 ];
-
 const ERROR_POOL = [
   { words: ["She", "lives", "in", "the", "dormatory."], errIdx: 4, fix: "dormitory", note: "คำที่ถูกต้องคือ dormitory (หอพัก)" },
   { words: ["He", "won", "a", "scholorship."], errIdx: 3, fix: "scholarship", note: "คำที่ถูกต้องคือ scholarship (ทุนการศึกษา)" },
@@ -697,7 +759,6 @@ const ERROR_POOL = [
 ];
 
 let mgState = {};
-
 function startMiniGame(type) {
   switchNavTab('minigame');
   if (type === 'matching') {
@@ -705,10 +766,7 @@ function startMiniGame(type) {
     $("mg-desc").innerText = "แตะจับคู่คำศัพท์ฝั่งซ้ายกับความหมาย/คำคู่กันให้ครบ 5 คู่";
     const pairs = shuffleArray(MATCH_POOL).slice(0, 5);
     const cards = [];
-    pairs.forEach((p, i) => {
-      cards.push({ id: i, side: 'L', text: p.l, matched: false });
-      cards.push({ id: i, side: 'R', text: p.r, matched: false });
-    });
+    pairs.forEach((p, i) => { cards.push({ id: i, side: 'L', text: p.l, matched: false }); cards.push({ id: i, side: 'R', text: p.r, matched: false }); });
     mgState = { type, cards: shuffleArray(cards), selectedIdx: null, matchedCount: 0 };
     renderMatching();
   } else if (type === 'scramble') {
@@ -725,34 +783,21 @@ function startMiniGame(type) {
 }
 
 function renderMatching() {
-  let html = `<div class="match-grid">`;
-  mgState.cards.forEach((c, idx) => {
-    const cls = c.matched ? 'matched' : (mgState.selectedIdx === idx ? 'selected' : '');
-    html += `<div class="match-card ${cls}" onclick="pickMatch(${idx})">${c.text}</div>`;
-  });
-  html += `</div>`;
-  $("mg-body").innerHTML = html;
+  $("mg-body").innerHTML = `<div class="match-grid">${mgState.cards.map((c, idx) => `<div class="match-card ${c.matched ? 'matched' : (mgState.selectedIdx === idx ? 'selected' : '')}" onclick="pickMatch(${idx})">${c.text}</div>`).join('')}</div>`;
 }
-
 function pickMatch(idx) {
   const card = mgState.cards[idx];
   if (card.matched || mgState.selectedIdx === idx) return;
   playSound('click');
-
-  if (mgState.selectedIdx === null) {
-    mgState.selectedIdx = idx;
-    renderMatching();
-  } else {
+  if (mgState.selectedIdx === null) { mgState.selectedIdx = idx; renderMatching(); }
+  else {
     const first = mgState.cards[mgState.selectedIdx];
     if (first.id === card.id && first.side !== card.side) {
-      first.matched = true; card.matched = true;
-      mgState.selectedIdx = null; mgState.matchedCount++;
-      playSound('correct');
-      renderMatching();
+      first.matched = true; card.matched = true; mgState.selectedIdx = null; mgState.matchedCount++;
+      playSound('correct'); renderMatching();
       if (mgState.matchedCount === 5) setTimeout(showMiniGameReward, 500);
     } else {
-      playSound('wrong');
-      mgState.selectedIdx = null;
+      playSound('wrong'); mgState.selectedIdx = null;
       document.getElementById("app").classList.add("shake-screen");
       setTimeout(() => { document.getElementById("app").classList.remove("shake-screen"); renderMatching(); }, 300);
     }
@@ -763,11 +808,7 @@ function renderScramble() {
   const item = mgState.items[mgState.idx];
   if (!mgState.shuffledWords) mgState.shuffledWords = shuffleArray(item.words.map((w, i) => ({ w, i })));
   const ansText = mgState.picked.map(p => `<span class="word-chip" style="background:rgba(59,130,246,0.3); border-color:var(--secondary);" onclick="unpickWord(${p.i})">${p.w}</span>`).join('');
-  const poolHtml = mgState.shuffledWords.map(obj => {
-    const isUsed = mgState.picked.some(p => p.i === obj.i);
-    return `<span class="word-chip ${isUsed ? 'used' : ''}" onclick="pickWord(${obj.i}, '${obj.w.replace(/'/g, "\\'")}')">${obj.w}</span>`;
-  }).join('');
-
+  const poolHtml = mgState.shuffledWords.map(obj => `<span class="word-chip ${mgState.picked.some(p => p.i === obj.i) ? 'used' : ''}" onclick="pickWord(${obj.i}, '${obj.w.replace(/'/g, "\\'")}')">${obj.w}</span>`).join('');
   $("mg-body").innerHTML = `
     <div style="font-size:0.85rem; color:var(--warning); margin-bottom:8px;">ข้อที่ ${mgState.idx + 1}/3 • คำใบ้: ${item.hint}</div>
     <div class="answer-box">${ansText || '<span style="color:var(--text-muted); font-size:0.85rem;">แตะคำด้านล่างเพื่อเรียงประโยค...</span>'}</div>
@@ -775,21 +816,14 @@ function renderScramble() {
     <button class="btn-quest" style="padding:12px;" onclick="checkScramble()">ตรวจคำตอบ ✓</button>
   `;
 }
-
 function pickWord(i, w) { playSound('click'); mgState.picked.push({ i, w }); renderScramble(); }
 function unpickWord(i) { playSound('click'); mgState.picked = mgState.picked.filter(p => p.i !== i); renderScramble(); }
 function checkScramble() {
   const item = mgState.items[mgState.idx];
-  const userAns = mgState.picked.map(p => p.w).join(" ");
-  if (userAns === item.words.join(" ")) {
-    playSound('correct');
-    mgState.idx++; mgState.picked = []; mgState.shuffledWords = null;
-    if (mgState.idx < mgState.items.length) renderScramble();
-    else showMiniGameReward();
-  } else {
-    playSound('wrong');
-    alert("❌ ลำดับยังไม่ถูกต้อง ลองแตะคำในกล่องเพื่อเอาออกแล้วเรียงใหม่นะครับ");
-  }
+  if (mgState.picked.map(p => p.w).join(" ") === item.words.join(" ")) {
+    playSound('correct'); mgState.idx++; mgState.picked = []; mgState.shuffledWords = null;
+    if (mgState.idx < mgState.items.length) renderScramble(); else showMiniGameReward();
+  } else { playSound('wrong'); alert("❌ ลำดับยังไม่ถูกต้อง ลองแตะคำในกล่องเพื่อเอาออกแล้วเรียงใหม่นะครับ"); }
 }
 
 function renderErrorSpot() {
@@ -801,25 +835,13 @@ function renderErrorSpot() {
     <div id="err-feedback" style="text-align:center; font-size:0.85rem; min-height:24px;"></div>
   `;
 }
-
 function checkErrorSpot(idx) {
-  const item = mgState.items[mgState.idx];
-  const el = $(`ew-${idx}`);
+  const item = mgState.items[mgState.idx]; const el = $(`ew-${idx}`);
   if (idx === item.errIdx) {
-    playSound('correct');
-    el.classList.add('correct');
-    el.innerText = item.fix;
+    playSound('correct'); el.classList.add('correct'); el.innerText = item.fix;
     $("err-feedback").innerHTML = `<span style="color:var(--success);">✅ ถูกต้อง! ${item.note}</span>`;
-    setTimeout(() => {
-      mgState.idx++;
-      if (mgState.idx < mgState.items.length) renderErrorSpot();
-      else showMiniGameReward();
-    }, 1200);
-  } else {
-    playSound('wrong');
-    el.classList.add('wrong');
-    $("err-feedback").innerHTML = `<span style="color:var(--danger);">❌ คำนี้ถูกแล้ว ลองหาคำอื่นดูนะ</span>`;
-  }
+    setTimeout(() => { mgState.idx++; if (mgState.idx < mgState.items.length) renderErrorSpot(); else showMiniGameReward(); }, 1200);
+  } else { playSound('wrong'); el.classList.add('wrong'); $("err-feedback").innerHTML = `<span style="color:var(--danger);">❌ คำนี้ถูกแล้ว ลองหาคำอื่นดูนะ</span>`; }
 }
 
 function showMiniGameReward() {
@@ -828,7 +850,7 @@ function showMiniGameReward() {
     <div class="gacha-card" id="mg-gacha-box">
       <div style="font-size:3.5rem; margin-bottom:8px;">🎁</div>
       <h3 style="margin:0 0 8px 0; color:var(--warning);">ผ่านมินิเกมแล้ว!</h3>
-      <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:15px;">กดเปิดกล่องสมบัติเพื่อสุ่มรับไอเทมหรือสกินลับเข้าคลัง</p>
+      <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:15px;">กดเปิดกล่องสมบัติเพื่อสุ่มรับไอเทมตัวช่วยหรือสกินลับเข้าคลัง</p>
       <button class="btn-quest" style="margin:0; padding:12px; background:linear-gradient(180deg, #f59e0b, #d97706); box-shadow:0 6px 0 #b45309;" onclick="drawMiniGameItem()">✨ เปิดกล่องสุ่มไอเทม</button>
     </div>
   `;
@@ -837,8 +859,11 @@ function showMiniGameReward() {
 function drawMiniGameItem() {
   playSound('gacha');
   const pool = [
-    { type: 'glasses', val: 1, title: "ได้รับ 👓 แว่นตานักปราชญ์ +1", desc: "เก็บเข้าคลังเรียบร้อย เอาไว้ใช้ตัดชอยส์ในห้องสอบ!" },
-    { type: 'glasses', val: 1, title: "ได้รับ 👓 แว่นตานักปราชญ์ +1", desc: "เก็บเข้าคลังเรียบร้อย เอาไว้ใช้ตัดชอยส์ในห้องสอบ!" },
+    { type: 'glasses', title: "ได้รับ 👓 แว่นตานักปราชญ์ +1", desc: "ใช้ตัดชอยส์ผิด 1 ข้อในห้องสอบ!" },
+    { type: 'freeze', title: "ได้รับ ⏳ นาฬิกาหยุดเวลา +1", desc: "ใช้หยุดเวลา 15 วินาทีเวลาเจอข้อ Reading ยาวๆ!" },
+    { type: 'potion', title: "ได้รับ ❤️ น้ำยาเพิ่มเลือด +1", desc: "ใช้ฟื้นฟูหัวใจ +1 ดวงในห้องสอบ!" },
+    { type: 'shield', title: "ได้รับ 🛡️ โล่กันพลาด +1", desc: "กดเปิดก่อนตอบ ผิดไม่เสีย HP และไม่หลุด Combo!" },
+    { type: 'swap', title: "ได้รับ ⏭️ บัตรเปลี่ยนโจทย์ +1", desc: "ใช้เปลี่ยนข้อที่ทำไม่ได้เป็นโจทย์ใหม่ทันที!" },
     { type: 'avatar', val: "🦊", title: "ปลดล็อกสกิน: จิ้งจอกเจ้าปัญญา 🦊", desc: "เข้าไปสวมใส่ได้ที่หน้าคลังไอเทมเลย!" },
     { type: 'avatar', val: "🐱", title: "ปลดล็อกสกิน: แมวน้อยนักอ่าน 🐱", desc: "เข้าไปสวมใส่ได้ที่หน้าคลังไอเทมเลย!" },
     { type: 'avatar', val: "🤖", title: "ปลดล็อกสกิน: หุ่นยนต์อัจฉริยะ 🤖", desc: "เข้าไปสวมใส่ได้ที่หน้าคลังไอเทมเลย!" },
@@ -851,11 +876,11 @@ function drawMiniGameItem() {
     if (!currentStudent.unlockedAvatars.includes(r.val)) {
       currentStudent.unlockedAvatars.push(r.val);
     } else {
-      currentStudent.glasses++;
-      r = { title: `ได้สกินซ้ำ (${r.val}) → แปลงเป็น 👓 แว่นตา +1`, desc: "ระบบเปลี่ยนเป็นแว่นตานักปราชญ์เข้าคลังให้แทน!" };
+      currentStudent.freeze++;
+      r = { title: `ได้สกินซ้ำ (${r.val}) → แปลงเป็น ⏳ นาฬิกาหยุดเวลา +1`, desc: "ระบบเปลี่ยนเป็นไอเทมเข้าคลังให้แทน!" };
     }
   } else {
-    currentStudent.glasses += r.val;
+    currentStudent[r.type]++;
   }
 
   saveInventory();
@@ -870,23 +895,36 @@ function drawMiniGameItem() {
   `;
 }
 
-/* ================== ระบบเกมหลัก & จับเวลา ================== */
-let gameState = { questions: [], currentIdx: 0, hp: 3, score: 0, combo: 1, correctCount: 0 };
-let hasUsedGlassesThisRun = false; let timerInterval; let timeLeft = 15;
+/* ================== ระบบเกมหลัก & ไอเทมตัวช่วย 5 ชนิด ================== */
+let gameState = { questions: [], reserveQuestions: [], currentIdx: 0, hp: 3, score: 0, combo: 1, correctCount: 0, usedGlassesThisQ: false, timeFrozen: false, shieldActive: false };
+let timerInterval; let timeLeft = 15;
+
+function showItemToast(msg) {
+  $("item-toast").innerText = msg;
+}
+
+function updateHelperBar() {
+  $("cnt-glasses").innerText = currentStudent.glasses;
+  $("cnt-freeze").innerText = currentStudent.freeze;
+  $("cnt-potion").innerText = currentStudent.potion;
+  $("cnt-shield").innerText = currentStudent.shield;
+  $("cnt-swap").innerText = currentStudent.swap;
+
+  $("btn-item-glasses").disabled = (currentStudent.glasses <= 0 || gameState.usedGlassesThisQ);
+  $("btn-item-freeze").disabled = (currentStudent.freeze <= 0 || gameState.timeFrozen);
+  $("btn-item-potion").disabled = (currentStudent.potion <= 0 || gameState.hp >= 3);
+  $("btn-item-shield").disabled = (currentStudent.shield <= 0 || gameState.shieldActive);
+  $("btn-item-swap").disabled = (currentStudent.swap <= 0 || gameState.reserveQuestions.length === 0);
+
+  $("btn-item-freeze").classList.toggle("active-buff", gameState.timeFrozen);
+  $("btn-item-shield").classList.toggle("active-buff", gameState.shieldActive);
+}
 
 async function startGame(mod) {
   activeModule = mod;
   switchNavTab('game');
   $("q-text").innerHTML = "กำลังดึงข้อสอบจากคลังเวทมนตร์...";
-  
-  hasUsedGlassesThisRun = false;
-  if(currentStudent.glasses > 0) {
-    $("btn-use-glasses").disabled = false; $("btn-use-glasses").style.opacity = '1';
-    $("btn-use-glasses").innerText = `👓 ใช้แว่นตาตัดชอยส์ผิด (มี ${currentStudent.glasses} อัน)`;
-  } else {
-    $("btn-use-glasses").disabled = true; $("btn-use-glasses").style.opacity = '0.5';
-    $("btn-use-glasses").innerText = `❌ แว่นตานักปราชญ์หมดแล้ว`;
-  }
+  showItemToast("");
 
   try {
     let url = JSON_URLS[mod];
@@ -896,12 +934,15 @@ async function startGame(mod) {
       loadedQuestions = await response.json();
     }
     const shuffledBank = shuffleArray(loadedQuestions);
-    const selectedQuestions = shuffledBank.slice(0, 15);
-    const finalQuestions = selectedQuestions.map(q => {
-      return { ...q, choices: (q.choices.length === 2) ? q.choices : shuffleArray(q.choices) };
-    });
+    const prep = q => ({ ...q, choices: (q.choices.length === 2) ? q.choices : shuffleArray(q.choices) });
+    const selectedQuestions = shuffledBank.slice(0, 15).map(prep);
+    const reserveQuestions = shuffledBank.slice(15).map(prep);
     
-    gameState = { questions: finalQuestions, currentIdx: 0, hp: 3, score: 0, combo: 1, correctCount: 0 };
+    gameState = {
+      questions: selectedQuestions, reserveQuestions,
+      currentIdx: 0, hp: 3, score: 0, combo: 1, correctCount: 0,
+      usedGlassesThisQ: false, timeFrozen: false, shieldActive: false
+    };
     renderQuestion();
   } catch (error) {
     alert("โหลดข้อสอบล้มเหลว โปรดตรวจสอบลิงก์ JSON หรืออินเทอร์เน็ต");
@@ -919,25 +960,25 @@ function startTimer() {
     $("timer-bar").style.width = `${(timeLeft/15)*100}%`;
     if (timeLeft <= 5) $("timer-bar").style.background = "var(--danger)";
     else if (timeLeft <= 10) $("timer-bar").style.background = "var(--warning)";
-
     if (timeLeft <= 0) { clearInterval(timerInterval); handleAnswer(null, null); }
   }, 1000);
 }
 
 function renderQuestion() {
   const q = gameState.questions[gameState.currentIdx];
+  gameState.usedGlassesThisQ = false;
+  gameState.timeFrozen = false;
+  showItemToast(gameState.shieldActive ? "🛡️ โล่กันพลาดกำลังทำงาน!" : "");
+
   $("q-counter").innerText = `Question ${gameState.currentIdx + 1} / ${gameState.questions.length}`;
   $("q-text").innerHTML = q.q;
-  $("hud-hp").innerText = "❤️".repeat(gameState.hp) + "🖤".repeat(3-gameState.hp);
+  $("hud-hp").innerText = "❤️".repeat(gameState.hp) + "🖤".repeat(3 - gameState.hp);
   $("hud-score").innerText = gameState.score;
   $("hud-combo").innerText = `x${gameState.combo}`;
   
   const qContext = $("q-context");
-  if (q.ctx) {
-     qContext.innerHTML = q.ctx; qContext.classList.remove("hidden");
-  } else {
-     qContext.classList.add("hidden"); qContext.innerHTML = "";
-  }
+  if (q.ctx) { qContext.innerHTML = q.ctx; qContext.classList.remove("hidden"); }
+  else { qContext.classList.add("hidden"); qContext.innerHTML = ""; }
   
   const optCont = $("opt-container"); optCont.innerHTML = "";
   q.choices.forEach(choice => {
@@ -946,6 +987,7 @@ function renderQuestion() {
     btn.onclick = () => { clearInterval(timerInterval); handleAnswer(choice, btn); };
     optCont.appendChild(btn);
   });
+  updateHelperBar();
   startTimer();
 }
 
@@ -959,40 +1001,75 @@ function handleAnswer(selectedChoice, btnElement) {
     gameState.score += 100 * gameState.combo; gameState.combo++; gameState.correctCount++;
   } else {
     if(btnElement) btnElement.classList.add("wrong");
-    playSound('wrong');
-    document.getElementById("app").classList.add("shake-screen");
-    setTimeout(() => document.getElementById("app").classList.remove("shake-screen"), 400);
-    gameState.hp--; gameState.combo = 1;
-    document.querySelectorAll('.opt-btn').forEach(b => {
-      if(b.innerText === q.a) b.classList.add("correct");
-    });
+    document.querySelectorAll('.opt-btn').forEach(b => { if(b.innerText === q.a) b.classList.add("correct"); });
+
+    if (gameState.shieldActive) {
+      playSound('gacha');
+      gameState.shieldActive = false;
+      showItemToast("🛡️ โล่กันพลาดทำงาน! ไม่เสีย HP และไม่หลุด Combo");
+    } else {
+      playSound('wrong');
+      document.getElementById("app").classList.add("shake-screen");
+      setTimeout(() => document.getElementById("app").classList.remove("shake-screen"), 400);
+      gameState.hp--; gameState.combo = 1;
+    }
   }
 
   setTimeout(() => {
     gameState.currentIdx++;
-    if(gameState.currentIdx < gameState.questions.length && gameState.hp > 0) {
-        renderQuestion();
-    } else { endGame(); }
+    if(gameState.currentIdx < gameState.questions.length && gameState.hp > 0) renderQuestion();
+    else endGame();
   }, 1500);
 }
 
 function useGlasses() {
-  if (hasUsedGlassesThisRun) return alert("ด่านนี้คุณใช้แว่นตาไปแล้ว!");
-  if (currentStudent.glasses <= 0) return alert("แว่นตานักปราชญ์หมด!");
-  
-  const buttons = document.querySelectorAll('.opt-btn');
+  if (currentStudent.glasses <= 0 || gameState.usedGlassesThisQ) return;
   const currentQ = gameState.questions[gameState.currentIdx];
-  for (let btn of buttons) {
-    if (btn.innerText !== currentQ.a) {
+  for (let btn of document.querySelectorAll('.opt-btn')) {
+    if (btn.innerText !== currentQ.a && !btn.disabled) {
       btn.style.opacity = '0.2'; btn.disabled = true;
-      hasUsedGlassesThisRun = true; currentStudent.glasses--; 
-      saveInventory();
-      renderInventory();
-      $("btn-use-glasses").disabled = true; $("btn-use-glasses").innerText = `👓 ใช้แว่นตาไปแล้ว`; $("btn-use-glasses").style.opacity = '0.5';
-      playSound('click');
+      gameState.usedGlassesThisQ = true; currentStudent.glasses--;
+      saveInventory(); renderInventory(); updateHelperBar();
+      playSound('click'); showItemToast("👓 ตัดชอยส์ผิดออก 1 ข้อแล้ว!");
       break;
     }
   }
+}
+
+function useFreeze() {
+  if (currentStudent.freeze <= 0 || gameState.timeFrozen) return;
+  clearInterval(timerInterval);
+  gameState.timeFrozen = true; currentStudent.freeze--;
+  $("timer-bar").style.background = "var(--ice)";
+  saveInventory(); renderInventory(); updateHelperBar();
+  playSound('gacha'); showItemToast("⏳ หยุดเวลาข้อนี้เรียบร้อย อ่านสบายๆ ได้เลย!");
+}
+
+function usePotion() {
+  if (currentStudent.potion <= 0 || gameState.hp >= 3) return;
+  gameState.hp = Math.min(3, gameState.hp + 1);
+  currentStudent.potion--;
+  $("hud-hp").innerText = "❤️".repeat(gameState.hp) + "🖤".repeat(3 - gameState.hp);
+  saveInventory(); renderInventory(); updateHelperBar();
+  playSound('victory'); showItemToast("❤️ ฟื้นฟูหัวใจ +1 ดวง!");
+}
+
+function useShield() {
+  if (currentStudent.shield <= 0 || gameState.shieldActive) return;
+  gameState.shieldActive = true; currentStudent.shield--;
+  saveInventory(); renderInventory(); updateHelperBar();
+  playSound('gacha'); showItemToast("🛡️ เปิดโล่กันพลาดแล้ว! ตอบผิดไม่เสีย HP/Combo");
+}
+
+function useSwap() {
+  if (currentStudent.swap <= 0 || gameState.reserveQuestions.length === 0) return;
+  clearInterval(timerInterval);
+  currentStudent.swap--;
+  gameState.questions[gameState.currentIdx] = gameState.reserveQuestions.pop();
+  saveInventory(); renderInventory();
+  playSound('click');
+  renderQuestion();
+  showItemToast("⏭️ เปลี่ยนเป็นโจทย์ข้อใหม่เรียบร้อย!");
 }
 
 function isModulePassed(mod) {
@@ -1050,7 +1127,11 @@ function drawGacha() {
   const gachaArea = $("gacha-area");
   const rewards = [
     { type: 'exp', val: 500, title: "โบนัส 500 EXP 🌟", desc: "รับค่าประสบการณ์เพิ่มฟรีๆ ไปเลย!", isGood: true },
-    { type: 'item', val: "glasses", title: "ได้รับ 👓 แว่นตานักปราชญ์", desc: "มีแว่นตาไปใช้ในห้องสอบเพิ่ม 1 อัน", isGood: true },
+    { type: 'item', key: "glasses", title: "ได้รับ 👓 แว่นตานักปราชญ์ +1", desc: "เก็บเข้าคลังเรียบร้อย!", isGood: true },
+    { type: 'item', key: "freeze", title: "ได้รับ ⏳ นาฬิกาหยุดเวลา +1", desc: "เก็บเข้าคลังเรียบร้อย!", isGood: true },
+    { type: 'item', key: "potion", title: "ได้รับ ❤️ น้ำยาเพิ่มเลือด +1", desc: "เก็บเข้าคลังเรียบร้อย!", isGood: true },
+    { type: 'item', key: "shield", title: "ได้รับ 🛡️ โล่กันพลาด +1", desc: "เก็บเข้าคลังเรียบร้อย!", isGood: true },
+    { type: 'item', key: "swap", title: "ได้รับ ⏭️ บัตรเปลี่ยนโจทย์ +1", desc: "เก็บเข้าคลังเรียบร้อย!", isGood: true },
     { type: 'exp', val: -200, title: "โดนโจมตี! เสีย 200 EXP 🌪️", desc: "โชคร้ายเจอพายุเวทมนตร์", isGood: false },
     { type: 'multiply', val: 2, title: "แจ็คพอต! คะแนนคูณ 2 🔥", desc: "คะแนนด่านนี้ทั้งหมดคูณสอง", isGood: true },
     { type: 'avatar', val: "👽", title: "ปลดล็อก: เอเลี่ยน 👽", desc: "สวมใส่ได้เลยในหน้าคลังไอเทม", isGood: true },
@@ -1063,14 +1144,14 @@ function drawGacha() {
     currentStudent.score += r.val; if (currentStudent.score < 0) currentStudent.score = 0;
   } else if (r.type === 'multiply') {
     gameState.score *= r.val; $("end-score").innerText = gameState.score;
-  } else if (r.type === 'item' && r.val === "glasses") {
-    currentStudent.glasses++;
+  } else if (r.type === 'item') {
+    currentStudent[r.key]++;
   } else if (r.type === 'avatar') {
     if (!currentStudent.unlockedAvatars.includes(r.val)) {
       currentStudent.unlockedAvatars.push(r.val);
     } else {
-      currentStudent.glasses++;
-      r = { title: `ได้สกินซ้ำ (${r.val}) → แปลงเป็น 👓 แว่นตา +1`, desc: "เก็บเข้าคลังเรียบร้อย!", isGood: true };
+      currentStudent.shield++;
+      r = { title: `ได้สกินซ้ำ (${r.val}) → แปลงเป็น 🛡️ โล่กันพลาด +1`, desc: "เก็บเข้าคลังเรียบร้อย!", isGood: true };
     }
   }
 
