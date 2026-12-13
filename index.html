@@ -62,12 +62,10 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 .shake-screen { animation: shake 0.4s; }
 
-/* Gacha Card */
 .gacha-card { padding: 20px; background: linear-gradient(135deg, #1e1b4b, #311042); border-radius: 20px; border: 2px dashed var(--warning); margin: 20px 0; text-align: center; transition: all 0.5s; }
 .gacha-card.revealed { background: linear-gradient(135deg, #064e3b, #0f766e); border: 2px solid var(--success); transform: scale(1.05); }
 .gacha-card.revealed-bad { background: linear-gradient(135deg, #7f1d1d, #991b1b); border: 2px solid var(--danger); transform: scale(1.05); }
 
-/* สไตล์กล่องคลิกได้ (Resources) */
 .clickable-card { cursor: pointer; transition: transform 0.2s, background 0.2s; }
 .clickable-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.05); }
 .res-content-box h4 { color: var(--warning); margin-top: 15px; margin-bottom: 5px; }
@@ -122,11 +120,11 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
     </div>
     <div class="panel" style="border-color: rgba(245, 158, 11, 0.3); background: linear-gradient(135deg, rgba(245,158,11,0.05), transparent);">
       <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-        <span style="color:var(--warning); font-weight:600; font-size:0.95rem;">⚠️ ประกาศภารกิจ</span>
-        <span class="quest-status qs-pending" style="font-size:0.6rem;">EXAM</span>
+        <span style="color:var(--warning); font-weight:600; font-size:0.95rem;">⚠️ ประกาศภารกิจใหม่</span>
+        <span class="quest-status qs-pending" style="font-size:0.6rem;">NEW</span>
       </div>
-      <h3 style="margin:0 0 6px 0; font-size:1.1rem;">ด่านทดสอบใหม่เปิดแล้ว!</h3>
-      <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">ไปที่กระดานภารกิจเพื่อลุย Module 2 ได้เลย</p>
+      <h3 style="margin:0 0 6px 0; font-size:1.1rem;">Module 3 & 4 เปิดให้ลุยแล้ว!</h3>
+      <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">เข้าไปอ่านสรุปบทเรียนในคลังทรัพยากร แล้วไปลุยด่านใหม่ที่หน้าภารกิจได้เลย</p>
     </div>
   </div>
 
@@ -138,21 +136,41 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
     </div>
     
     <div id="tab-main-quests">
+      <!-- Module 1 -->
       <div class="quest-card">
         <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
           <span class="quest-status qs-pending" id="status-m1">PENDING</span>
         </div>
         <h3 style="margin:0 0 6px 0;">⚔️ Module 1: University Gateway</h3>
-        <p style="margin:0 0 15px 0; font-size:0.8rem; color:var(--text-muted);">ทดสอบความเข้าใจ 15 ข้อ (มีจับเวลา)</p>
+        <p style="margin:0 0 15px 0; font-size:0.8rem; color:var(--text-muted);">คำศัพท์มหาวิทยาลัยและ Collocations (15 ข้อ)</p>
         <button class="btn-quest" id="btn-start-m1" style="padding:10px 14px; font-size:0.95rem;" onclick="playSound('click'); startGame('M1')">บุกเข้าทำด่านทดสอบ 🎮</button>
       </div>
+      <!-- Module 2 -->
       <div class="quest-card" style="border-color: rgba(59, 130, 246, 0.5);">
         <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
           <span class="quest-status qs-pending" id="status-m2">PENDING</span>
         </div>
         <h3 style="margin:0 0 6px 0;">🛡️ Module 2: Skimming & Scanning</h3>
-        <p style="margin:0 0 15px 0; font-size:0.8rem; color:var(--text-muted);">ทดสอบทักษะการอ่านเร็ว 15 ข้อ (มีจับเวลา)</p>
+        <p style="margin:0 0 15px 0; font-size:0.8rem; color:var(--text-muted);">ทักษะการอ่านเร็วและหาข้อมูลเฉพาะ (15 ข้อ)</p>
         <button class="btn-quest" id="btn-start-m2" style="padding:10px 14px; font-size:0.95rem; background: linear-gradient(180deg, var(--secondary), #2563eb);" onclick="playSound('click'); startGame('M2')">บุกเข้าทำด่านทดสอบ 🎮</button>
+      </div>
+      <!-- Module 3 -->
+      <div class="quest-card" style="border-color: rgba(16, 185, 129, 0.5);">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <span class="quest-status qs-pending" id="status-m3">PENDING</span>
+        </div>
+        <h3 style="margin:0 0 6px 0;">🌳 Module 3: Understanding Paragraphs</h3>
+        <p style="margin:0 0 15px 0; font-size:0.8rem; color:var(--text-muted);">Main Idea, Topic Sentence & Supporting Details (15 ข้อ)</p>
+        <button class="btn-quest" id="btn-start-m3" style="padding:10px 14px; font-size:0.95rem; background: linear-gradient(180deg, #10b981, #059669); box-shadow: 0 6px 0 #047857;" onclick="playSound('click'); startGame('M3')">บุกเข้าทำด่านทดสอบ 🎮</button>
+      </div>
+      <!-- Module 4 -->
+      <div class="quest-card" style="border-color: rgba(245, 158, 11, 0.5);">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <span class="quest-status qs-pending" id="status-m4">PENDING</span>
+        </div>
+        <h3 style="margin:0 0 6px 0;">🔗 Module 4: Connecting Ideas</h3>
+        <p style="margin:0 0 15px 0; font-size:0.8rem; color:var(--text-muted);">คำเชื่อม Transition Words ทั้ง 4 ประเภท (15 ข้อ)</p>
+        <button class="btn-quest" id="btn-start-m4" style="padding:10px 14px; font-size:0.95rem; background: linear-gradient(180deg, #f59e0b, #d97706); box-shadow: 0 6px 0 #b45309;" onclick="playSound('click'); startGame('M4')">บุกเข้าทำด่านทดสอบ 🎮</button>
       </div>
     </div>
     
@@ -184,7 +202,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
       </div>
     </div>
     
-    <!-- แท็บเนื้อหาการอ่าน: ปรับให้กดได้แล้ว -->
+    <!-- คลังทรัพยากร (บทที่ 1-4) -->
     <div id="inv-mats-view" class="hidden">
       <div class="quest-card clickable-card" onclick="playSound('click'); openResource('M1')">
         <h3 style="margin:0 0 4px 0; font-size:0.95rem;">📓 สรุปบทเรียน Module 1 <span style="font-size:0.7rem; color:var(--success); float:right;">[คลิกเพื่ออ่าน]</span></h3>
@@ -193,6 +211,14 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
       <div class="quest-card clickable-card" onclick="playSound('click'); openResource('M2')">
         <h3 style="margin:0 0 4px 0; font-size:0.95rem;">📓 สรุปบทเรียน Module 2 <span style="font-size:0.7rem; color:var(--success); float:right;">[คลิกเพื่ออ่าน]</span></h3>
         <p style="margin:0; font-size:0.75rem; color:var(--text-muted);">เทคนิค Skimming & Scanning หาจุดสำคัญ</p>
+      </div>
+      <div class="quest-card clickable-card" onclick="playSound('click'); openResource('M3')">
+        <h3 style="margin:0 0 4px 0; font-size:0.95rem;">📓 สรุปบทเรียน Module 3 <span style="font-size:0.7rem; color:var(--success); float:right;">[คลิกเพื่ออ่าน]</span></h3>
+        <p style="margin:0; font-size:0.75rem; color:var(--text-muted);">Main Idea, Supporting Details & Signal Words</p>
+      </div>
+      <div class="quest-card clickable-card" onclick="playSound('click'); openResource('M4')">
+        <h3 style="margin:0 0 4px 0; font-size:0.95rem;">📓 สรุปบทเรียน Module 4 <span style="font-size:0.7rem; color:var(--success); float:right;">[คลิกเพื่ออ่าน]</span></h3>
+        <p style="margin:0; font-size:0.75rem; color:var(--text-muted);">คำเชื่อม and, but, because, so และ Sequence</p>
       </div>
     </div>
   </div>
@@ -271,11 +297,19 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 
 <script>
 /* ================== URL ตั้งค่า ================== */
-const JSON_URL_M1 = "https://raw.githubusercontent.com/Paloliiz/english4futurestudies2-69/refs/heads/main/module1.json"; 
-const JSON_URL_M2 = "https://raw.githubusercontent.com/Paloliiz/english4futurestudies2-69/refs/heads/main/module2.json"; 
+const JSON_URLS = {
+  M1: "https://raw.githubusercontent.com/Paloliiz/english4futurestudies2-69/refs/heads/main/module1.json",
+  M2: "https://raw.githubusercontent.com/Paloliiz/english4futurestudies2-69/refs/heads/main/module2.json",
+  M3: "https://raw.githubusercontent.com/Paloliiz/english4futurestudies2-69/refs/heads/main/module3.json",
+  M4: "https://raw.githubusercontent.com/Paloliiz/english4futurestudies2-69/refs/heads/main/module4.json"
+};
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxOknhio71rK1NiESL2JLzQTt-qLfArXUZl4y4e8vhwtuFa8UuBrwKU4BID6Wn--ZueSw/exec"; 
 
-let currentStudent = { id: "", name: "", cls: "6/1", score: 0, level: 1, title: "Novice Scholar 👶", glasses: 1, module1Passed: false, module2Passed: false, avatar: "👶" };
+let currentStudent = {
+  id: "", name: "", cls: "6/1", score: 0, level: 1, title: "Novice Scholar 👶", glasses: 1,
+  module1Passed: false, module2Passed: false, module3Passed: false, module4Passed: false,
+  avatar: "👶"
+};
 let activeModule = "M1"; 
 
 const $ = id => document.getElementById(id);
@@ -327,6 +361,19 @@ function playSound(type) {
 }
 
 /* ================== ระบบ Level และอัปเดตหน้าจอ ================== */
+function updateModuleButton(modNum, isPassed, activeGradient) {
+  const statusEl = $(`status-m${modNum}`);
+  const btnEl = $(`btn-start-m${modNum}`);
+  if (!statusEl || !btnEl) return;
+  if (isPassed) {
+    statusEl.innerText = "PASSED"; statusEl.className = "quest-status qs-done";
+    btnEl.innerText = "สอบผ่านแล้ว 🎉"; btnEl.disabled = true; btnEl.style.background = "#475569";
+  } else {
+    statusEl.innerText = "PENDING"; statusEl.className = "quest-status qs-pending";
+    btnEl.innerText = "บุกเข้าทำด่านทดสอบ 🎮"; btnEl.disabled = false; btnEl.style.background = activeGradient;
+  }
+}
+
 function updatePlayerStats() {
   const score = currentStudent.score;
   let lvl = 1; let title = "Novice Scholar 👶"; let progress = 0;
@@ -338,30 +385,15 @@ function updatePlayerStats() {
   else { lvl = 5; title = "University Master 🎓"; progress = 100; }
 
   currentStudent.level = lvl; currentStudent.title = title;
-  
-  // อัปเดตตัวละครที่เลือกไว้ให้แสดงผล
   $("main-avatar").innerHTML = `${currentStudent.avatar}<div class="avatar-lvl" id="player-lvl">${lvl}</div>`;
-  
   $("player-title").innerText = title;
   $("player-exp").innerText = `${score} EXP`; $("exp-bar-fill").style.width = `${progress}%`;
   $("item-glasses-count").innerText = currentStudent.glasses;
   
-  // อัปเดตปุ่ม M1
-  if (currentStudent.module1Passed) {
-    $("status-m1").innerText = "PASSED"; $("status-m1").className = "quest-status qs-done";
-    $("btn-start-m1").innerText = "สอบผ่านแล้ว 🎉"; $("btn-start-m1").disabled = true; $("btn-start-m1").style.background = "#475569";
-  } else {
-    $("status-m1").innerText = "PENDING"; $("status-m1").className = "quest-status qs-pending";
-    $("btn-start-m1").innerText = "บุกเข้าทำด่านทดสอบ 🎮"; $("btn-start-m1").disabled = false; $("btn-start-m1").style.background = "linear-gradient(180deg, var(--primary), #7c3aed)";
-  }
-  // อัปเดตปุ่ม M2
-  if (currentStudent.module2Passed) {
-    $("status-m2").innerText = "PASSED"; $("status-m2").className = "quest-status qs-done";
-    $("btn-start-m2").innerText = "สอบผ่านแล้ว 🎉"; $("btn-start-m2").disabled = true; $("btn-start-m2").style.background = "#475569";
-  } else {
-    $("status-m2").innerText = "PENDING"; $("status-m2").className = "quest-status qs-pending";
-    $("btn-start-m2").innerText = "บุกเข้าทำด่านทดสอบ 🎮"; $("btn-start-m2").disabled = false; $("btn-start-m2").style.background = "linear-gradient(180deg, var(--secondary), #2563eb)";
-  }
+  updateModuleButton(1, currentStudent.module1Passed, "linear-gradient(180deg, var(--primary), #7c3aed)");
+  updateModuleButton(2, currentStudent.module2Passed, "linear-gradient(180deg, var(--secondary), #2563eb)");
+  updateModuleButton(3, currentStudent.module3Passed, "linear-gradient(180deg, #10b981, #059669)");
+  updateModuleButton(4, currentStudent.module4Passed, "linear-gradient(180deg, #f59e0b, #d97706)");
 }
 
 /* ================== เมนูนำทาง และ อ่านทรัพยากร ================== */
@@ -393,7 +425,7 @@ function openResource(mod) {
   if(mod === 'M1') {
     $("res-title").innerText = "📓 สรุปบทเรียน Module 1";
     $("res-content").innerHTML = `
-      <h4 style="color:var(--warning);">📌 Vocabulary (คำศัพท์สถานที่/การเรียน)</h4>
+      <h4>📌 Vocabulary (คำศัพท์สถานที่/การเรียน)</h4>
       <ul>
         <li><b>Dormitory:</b> หอพักนักศึกษา</li>
         <li><b>Tuition fee:</b> ค่าเล่าเรียน</li>
@@ -404,7 +436,7 @@ function openResource(mod) {
         <li><b>Library:</b> ห้องสมุด</li>
         <li><b>Degree:</b> ปริญญา</li>
       </ul>
-      <h4 style="color:var(--warning);">📌 Collocations (คำปรากฏร่วม)</h4>
+      <h4>📌 Collocations (คำปรากฏร่วม)</h4>
       <ul>
         <li><b>Meet the deadline:</b> ส่งงานทันกำหนด</li>
         <li><b>Apply for a scholarship:</b> สมัครทุนการศึกษา</li>
@@ -416,30 +448,60 @@ function openResource(mod) {
   } else if (mod === 'M2') {
     $("res-title").innerText = "📓 สรุปบทเรียน Module 2";
     $("res-content").innerHTML = `
-      <h4 style="color:var(--warning);">📌 Skimming (การอ่านแบบกวาดตา)</h4>
+      <h4>📌 Skimming (การอ่านแบบกวาดตา)</h4>
       <p>คือการอ่านอย่างรวดเร็วเพื่อหา <b>"ใจความสำคัญ (Main Idea)"</b> ของเรื่อง โดยไม่ต้องอ่านทุกตัวอักษร</p>
       <ul>
         <li>อ่านชื่อเรื่อง (Title) และหัวข้อย่อย</li>
         <li>อ่านประโยคแรก (Topic Sentence) หรือประโยคสุดท้ายของย่อหน้า</li>
       </ul>
-      <h4 style="color:var(--warning);">📌 Scanning (การอ่านแบบเฉพาะเจาะจง)</h4>
+      <h4>📌 Scanning (การอ่านแบบเฉพาะเจาะจง)</h4>
       <p>คือการกวาดสายตาเพื่อหา <b>"ข้อมูลเฉพาะ (Specific Details)"</b> เพื่อนำไปตอบคำถามทันที</p>
       <ul>
         <li>หาตัวเลข: มองหาตัวเลข 0-9, ปี ค.ศ., เวลา, ราคา</li>
         <li>หาชื่อเฉพาะ: มองหาคำที่ขึ้นต้นด้วย <b>ตัวพิมพ์ใหญ่ (Capital Letters)</b></li>
       </ul>
     `;
+  } else if (mod === 'M3') {
+    $("res-title").innerText = "📓 สรุปบทเรียน Module 3";
+    $("res-content").innerHTML = `
+      <h4>🌳 โครงสร้างย่อหน้า (Paragraph = ต้นไม้)</h4>
+      <ul>
+        <li><b>Main Idea (ลำต้น):</b> ใจความหลักของเรื่อง มักอยู่ในประโยคแรก เรียกว่า <b>Topic Sentence</b></li>
+        <li><b>Supporting Details / SDs (กิ่งและใบ):</b> ข้อมูลขยายความ ตอบคำถาม <i>Why? / How? / What evidence?</i></li>
+      </ul>
+      <h4>📌 ชนิดของ Supporting Details & Signal Words</h4>
+      <ul>
+        <li><b>ลำดับ (Order):</b> First, Second, Third, Next, Finally, Also</li>
+        <li><b>ตัวอย่าง (Example):</b> For example, For instance, such as</li>
+        <li><b>เหตุผล (Reason):</b> because, since, that is why</li>
+        <li><b>หลักฐาน/สถิติ (Evidence):</b> Research shows that..., Studies found that...</li>
+      </ul>
+      <h4>⚠️ ข้อควรระวัง</h4>
+      <p><b>Irrelevant Sentence</b> คือประโยคที่พูดนอกเรื่อง ไม่เกี่ยวกับ Main Idea ต้องตัดออกเพื่อให้ย่อหน้ามีเอกภาพ (Unity)</p>
+    `;
+  } else if (mod === 'M4') {
+    $("res-title").innerText = "📓 สรุปบทเรียน Module 4";
+    $("res-content").innerHTML = `
+      <h4>🔗 Transition Words ทั้ง 4 ประเภท</h4>
+      <ul>
+        <li><b>Addition (คล้อยตาม):</b> ใช้ <b>and</b> (และ) เชื่อมสิ่งที่เป็นไปในทางเดียวกัน</li>
+        <li><b>Contrast (ขัดแย้ง):</b> ใช้ <b>but</b> (แต่) เชื่อมสิ่งที่ตรงข้ามกัน</li>
+        <li><b>Cause & Effect (เหตุและผล):</b><br>
+          - <b>because</b> (เพราะว่า) นำหน้า <b>เหตุผล</b> <i>[ผล] because [เหตุ]</i><br>
+          - <b>so</b> (ดังนั้น) นำหน้า <b>ผลลัพธ์</b> <i>[เหตุ], so [ผล]</i><br>
+          ⚠️ ห้ามใช้ because กับ so คู่กันในประโยคเดียวกัน!
+        </li>
+        <li><b>Sequence (ลำดับขั้นตอน):</b> <b>First,</b> (อันดับแรก) → <b>Next, / Then,</b> (ต่อมา) → <b>Finally,</b> (สุดท้าย)</li>
+      </ul>
+    `;
   }
 }
 
-// **แก้ไขฟังก์ชันเปลี่ยนตัวละคร ให้จำค่าลง LocalStorage**
 function equipAvatar(newAvatar) {
   currentStudent.avatar = newAvatar;
-  // บันทึกตัวละครลงเครื่องทันที (ผูกกับรหัสนักเรียน)
   if (currentStudent.id) {
     localStorage.setItem(`avatar_${currentStudent.id}`, newAvatar);
   }
-  // อัปเดตหน้าจอทันที
   $("main-avatar").innerHTML = `${newAvatar}<div class="avatar-lvl" id="player-lvl">${currentStudent.level}</div>`;
   alert(`✨ สวมใส่ตัวละคร ${newAvatar} เรียบร้อยแล้ว!`);
 }
@@ -468,7 +530,6 @@ async function handleLogin() {
   btn.disabled = true; btn.innerText = "กำลังซิงค์ข้อมูล...";
 
   try {
-    // โหลดตัวละครเดิมจากเครื่อง (ถ้าไม่เคยมีใช้ 👶)
     let savedAvatar = localStorage.getItem(`avatar_${stdId}`) || "👶";
 
     if (SHEET_URL && SHEET_URL.trim() !== "") {
@@ -478,15 +539,23 @@ async function handleLogin() {
         currentStudent = { 
             id: data.id, name: data.name, cls: data.cls, score: data.score || 0, 
             level: 1, title: "Novice Scholar 👶", glasses: 1, 
-            module1Passed: data.module1Passed, module2Passed: data.module2Passed,
+            module1Passed: !!data.module1Passed,
+            module2Passed: !!data.module2Passed,
+            module3Passed: !!data.module3Passed,
+            module4Passed: !!data.module4Passed,
             avatar: savedAvatar 
         };
       } else throw new Error("ไม่พบชื่อในระบบ Google Sheets");
     } else {
       await new Promise(r => setTimeout(r, 1000));
-      let p1 = localStorage.getItem(`passed_m1_${stdId}`) === 'true';
-      let p2 = localStorage.getItem(`passed_m2_${stdId}`) === 'true';
-      currentStudent = { id: stdId, name: stdName, cls: "6/1", score: 0, level: 1, title: "Novice Scholar 👶", glasses: 1, module1Passed: p1, module2Passed: p2, avatar: savedAvatar };
+      currentStudent = {
+        id: stdId, name: stdName, cls: "6/1", score: 0, level: 1, title: "Novice Scholar 👶", glasses: 1,
+        module1Passed: localStorage.getItem(`passed_m1_${stdId}`) === 'true',
+        module2Passed: localStorage.getItem(`passed_m2_${stdId}`) === 'true',
+        module3Passed: localStorage.getItem(`passed_m3_${stdId}`) === 'true',
+        module4Passed: localStorage.getItem(`passed_m4_${stdId}`) === 'true',
+        avatar: savedAvatar
+      };
     }
 
     $("player-name-txt").innerText = `${currentStudent.name} (ม.${currentStudent.cls})`;
@@ -518,7 +587,7 @@ async function startGame(mod) {
   }
 
   try {
-    let url = (mod === 'M1') ? JSON_URL_M1 : JSON_URL_M2;
+    let url = JSON_URLS[mod];
     let loadedQuestions = [];
     if (url && url.trim() !== "") {
       const response = await fetch(url);
@@ -623,6 +692,22 @@ function useGlasses() {
   }
 }
 
+function isModulePassed(mod) {
+  return {
+    M1: currentStudent.module1Passed,
+    M2: currentStudent.module2Passed,
+    M3: currentStudent.module3Passed,
+    M4: currentStudent.module4Passed
+  }[mod] || false;
+}
+
+function markModulePassed(mod) {
+  if (mod === 'M1') currentStudent.module1Passed = true;
+  else if (mod === 'M2') currentStudent.module2Passed = true;
+  else if (mod === 'M3') currentStudent.module3Passed = true;
+  else if (mod === 'M4') currentStudent.module4Passed = true;
+}
+
 function endGame() {
   switchNavTab('end');
   clearInterval(timerInterval); 
@@ -654,7 +739,7 @@ function endGame() {
   rankEl.style.background = `linear-gradient(135deg, ${rankColor}, #000)`;
   rankEl.style.boxShadow = `0 0 30px ${rankColor}88`;
 
-  let alreadyPassed = (activeModule === 'M1') ? currentStudent.module1Passed : currentStudent.module2Passed;
+  const alreadyPassed = isModulePassed(activeModule);
 
   $("btn-submit").style.display = "none";
   if (alreadyPassed) {
@@ -714,8 +799,8 @@ async function submitScore() {
     setTimeout(() => {
       $("submit-msg").innerText = "✅ (โหมดจำลอง) บันทึกคะแนนลงระบบเรียบร้อยแล้ว!";
       show('submit-msg');
-      if(activeModule === 'M1') { currentStudent.module1Passed = true; localStorage.setItem(`passed_m1_${currentStudent.id}`, 'true'); }
-      else { currentStudent.module2Passed = true; localStorage.setItem(`passed_m2_${currentStudent.id}`, 'true'); }
+      markModulePassed(activeModule);
+      localStorage.setItem(`passed_${activeModule.toLowerCase()}_${currentStudent.id}`, 'true');
     }, 1000);
     return;
   }
@@ -725,8 +810,7 @@ async function submitScore() {
     await fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
     $("submit-msg").innerText = "✅ บันทึกคะแนนลงระบบของครูเรียบร้อยแล้ว!";
     show('submit-msg');
-    if(activeModule === 'M1') currentStudent.module1Passed = true;
-    else currentStudent.module2Passed = true;
+    markModulePassed(activeModule);
   } catch(e) {
     alert("การส่งขัดข้อง: " + e.message); $("btn-submit").disabled = false; $("btn-submit").innerText = "ลองส่งคะแนนอีกครั้ง";
   }
