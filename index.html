@@ -21,7 +21,6 @@ body {
 }
 main { width: 100%; max-width: 480px; padding: 20px; position: relative; }
 
-/* Top Status & Mute Bar */
 .mute-btn { position: absolute; top: 15px; left: 20px; font-size: 0.72rem; background: rgba(255,255,255,0.1); color: var(--text); padding: 6px 12px; border-radius: 12px; display: flex; align-items: center; gap: 6px; z-index: 50; border: 1px solid var(--border); backdrop-filter: blur(5px); cursor: pointer; transition: 0.2s; }
 .mute-btn:hover { background: rgba(255,255,255,0.18); }
 .mute-btn.muted { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
@@ -48,12 +47,18 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 .exp-bar-bg { background: rgba(255,255,255,0.05); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 6px; border: 1.5px solid var(--border); }
 .exp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); width: 0%; transition: width 0.4s; }
 
-/* Mission Progress Tracker */
+/* Midterm Banner */
+.midterm-banner { background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(245,158,11,0.12)); border: 1.5px solid rgba(245,158,11,0.5); border-radius: 24px; padding: 18px 20px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(245,158,11,0.12); }
+.bp-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin: 10px 0; }
+.bp-table th, .bp-table td { border: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+.bp-table th { background: rgba(139,92,246,0.2); color: #ddd6fe; }
+.prep-part-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.prep-exp-box { background: rgba(56,189,248,0.12); border-left: 3px solid var(--ice); padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; color: #e0f2fe; margin-top: 12px; text-align: left; }
+
 .tracker-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; }
 .tracker-go { background: rgba(139,92,246,0.2); border: 1px solid var(--primary); color: #ddd6fe; padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; cursor: pointer; font-weight: 600; }
 .tracker-go:hover { background: var(--primary); color: white; }
 
-/* Announcements & Update History */
 .ann-latest { background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(139,92,246,0.06)); border: 1.5px solid rgba(245,158,11,0.35); border-radius: 16px; padding: 14px; }
 .ann-history { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 .ann-old-item { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
@@ -63,7 +68,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 .btn-ann-toggle:hover { background: rgba(255,255,255,0.1); color: #fff; }
 
 .tab-container { display: flex; background: rgba(0,0,0,0.25); padding: 5px; border-radius: 14px; margin-bottom: 20px; border: 1.5px solid var(--border); }
-.tab-btn { flex: 1; padding: 8px; background: none; border: none; color: var(--text-muted); font-weight: 600; cursor: pointer; border-radius: 10px; transition: 0.25s; font-size: 0.9rem; }
+.tab-btn { flex: 1; padding: 8px; background: none; border: none; color: var(--text-muted); font-weight: 600; cursor: pointer; border-radius: 10px; transition: 0.25s; font-size: 0.85rem; }
 .tab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 12px var(--primary-glow); }
 
 .quest-card { background: rgba(255,255,255,0.02); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
@@ -75,7 +80,6 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 .item-card { background: rgba(255,255,255,0.02); border: 1.5px solid var(--border); border-radius: 20px; padding: 14px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
 .item-icon { font-size: 2rem; margin-bottom: 6px; }
 
-/* Battle Helper Bar */
 .helper-bar { display: flex; gap: 6px; justify-content: space-between; margin-bottom: 12px; }
 .helper-btn { flex: 1; background: rgba(30,41,59,0.85); border: 1.5px solid var(--border); color: white; padding: 8px 4px; border-radius: 12px; font-size: 0.7rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: 0.2s; position: relative; }
 .helper-btn:hover:not(:disabled) { border-color: var(--primary); background: rgba(139,92,246,0.2); }
@@ -84,7 +88,6 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 .helper-count { position: absolute; top: -6px; right: -4px; background: var(--primary); color: white; font-size: 0.65rem; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
 .item-toast { text-align: center; font-size: 0.82rem; min-height: 22px; margin-bottom: 8px; color: var(--ice); font-weight: 500; }
 
-/* Wrong Answer Review Box */
 .review-box { background: rgba(0,0,0,0.3); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin: 12px 0; max-height: 280px; overflow-y: auto; text-align: left; }
 .review-item { padding: 10px; border-bottom: 1px solid var(--border); font-size: 0.82rem; line-height: 1.5; }
 .review-item:last-child { border-bottom: none; }
@@ -95,7 +98,6 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 .opt-btn.correct { background: rgba(16,185,129,0.2) !important; border-color: var(--success) !important; color: var(--success); }
 .opt-btn.wrong { background: rgba(239,68,68,0.2) !important; border-color: var(--danger) !important; color: var(--danger); }
 
-/* Mini-Game Styles */
 .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 .match-card { background: rgba(255,255,255,0.04); border: 2px solid var(--border); color: white; padding: 12px 8px; border-radius: 14px; font-size: 0.85rem; text-align: center; cursor: pointer; min-height: 58px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
 .match-card.selected { border-color: var(--warning); background: rgba(245,158,11,0.2); transform: scale(1.03); }
@@ -132,10 +134,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 <body>
 <main id="app">
   
-  <!-- ปุ่มเปิด/ปิดเสียง (มุมซ้ายบน) -->
   <button class="mute-btn" id="btn-mute" onclick="toggleMute()">🔊 เปิดเสียง</button>
-
-  <!-- ป้ายสถานะ API (มุมขวาบน) -->
   <div class="api-status" id="api-status">
     <div class="api-dot" id="api-dot"></div>
     <span id="api-text">กำลังตรวจสอบ API...</span>
@@ -173,6 +172,17 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
       </div>
     </div>
 
+    <!-- ปุ่มศูนย์ติวสอบกลางภาค (Midterm Prep) -->
+    <div class="midterm-banner">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span class="quest-status qs-pending" style="font-size:0.65rem;">🎯 MIDTERM PREP</span>
+        <span style="font-size:0.72rem; color:#fde68a;">40 ข้อ • M1–M4</span>
+      </div>
+      <h3 style="margin:0 0 4px 0; font-size:1.05rem; color:#fff;">ศูนย์ติวสอบกลางภาค + ข้อสอบคู่ขนาน</h3>
+      <p style="margin:0 0 12px 0; font-size:0.78rem; color:#cbd5e1;">ดูผังออกสอบ (Blueprint) อ่านสรุปเข้มข้น และฝึกทำข้อสอบคู่ขนาน 40 ข้อพร้อมเฉลยละเอียด</p>
+      <button class="btn-quest" style="margin:0; padding:11px; font-size:0.95rem; background:linear-gradient(180deg, #f59e0b, #d97706); box-shadow:0 5px 0 #b45309;" onclick="playSound('click'); openMidtermCenter()">เข้าศูนย์ติวสอบกลางภาค 🚀</button>
+    </div>
+
     <!-- Mission Progress Tracker -->
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -194,6 +204,88 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
       <div id="ann-latest-box"></div>
       <button class="btn-ann-toggle hidden" id="btn-ann-history" onclick="playSound('click'); toggleAnnHistory()">📜 ดูประวัติประกาศเก่า ▾</button>
       <div id="ann-history-box" class="ann-history hidden"></div>
+    </div>
+  </div>
+
+  <!-- ================= MIDTERM PREP CENTER ================= -->
+  <div id="screen-midterm" class="hidden" style="margin-top: 45px;">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:1.2rem; color:var(--warning);">🎯 ศูนย์ติวสอบกลางภาค</h2>
+        <button onclick="playSound('click'); switchNavTab('dashboard')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.85rem;">✕ ปิด</button>
+      </div>
+
+      <div class="tab-container">
+        <button class="tab-btn active" id="mt-tab-bp" onclick="playSound('click'); switchMidtermTab('bp')">📋 ผังสอบ</button>
+        <button class="tab-btn" id="mt-tab-sum" onclick="playSound('click'); switchMidtermTab('sum')">📖 สรุปเข้ม</button>
+        <button class="tab-btn" id="mt-tab-exam" onclick="playSound('click'); switchMidtermTab('exam')">📝 ฝึกสอบ</button>
+      </div>
+
+      <!-- แท็บ 1: Test Blueprint -->
+      <div id="mt-view-bp">
+        <p style="font-size:0.82rem; color:#cbd5e1; margin-top:0;">
+          <b>ข้อสอบกลางภาคฉบับจริง:</b> ปรนัย 4 ตัวเลือก (A–D) จำนวน <b>40 ข้อ</b> • คะแนนเต็ม <b>20 คะแนน</b> • เวลา <b>40 นาที</b>
+        </p>
+        <table class="bp-table">
+          <thead>
+            <tr><th>บทเรียน</th><th>จุดเน้นที่ออกสอบ</th><th>ข้อ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>M1</b> University Gateway</td><td>คำศัพท์มหาวิทยาลัย, Collocations, Word Families</td><td>10</td></tr>
+            <tr><td><b>M2</b> Skimming & Scanning</td><td>หลักการอ่านเร็ว, อ่านประกาศและบทความสั้น</td><td>10</td></tr>
+            <tr><td><b>M3</b> Paragraphs</td><td>Topic Sentence, Main Idea, SDs, Signal Words, Irrelevant</td><td>10</td></tr>
+            <tr><td><b>M4</b> Connecting Ideas</td><td>and, but, because, so, Sequence และการจับผิด</td><td>10</td></tr>
+          </tbody>
+        </table>
+        <button class="btn-quest" style="padding:12px; font-size:0.95rem;" onclick="playSound('click'); switchMidtermTab('exam')">ไปลองทำข้อสอบคู่ขนาน →</button>
+      </div>
+
+      <!-- แท็บ 2: สรุปเข้มข้น M1-M4 -->
+      <div id="mt-view-sum" class="hidden res-content-box" style="font-size:0.84rem; line-height:1.6; color:#cbd5e1; max-height:58vh; overflow-y:auto; padding-right:6px;">
+        <h4>⚔️ M1: University Gateway</h4>
+        <ul>
+          <li><b>ศัพท์สำคัญ:</b> dormitory (หอพัก), tuition fee (ค่าเล่าเรียน), scholarship (ทุนการศึกษา), undergraduate (นศ.ป.ตรี), deadline (กำหนดส่ง), major (วิชาเอก), professor (ศาสตราจารย์)</li>
+          <li><b>Collocations:</b> submit an assignment, meet the deadline, pay the tuition fee, apply for a scholarship, attend a lecture, join a club, register for a course</li>
+          <li><b>Word Families:</b> apply → application (ใบสมัคร) / applicant (ผู้สมัคร), register → registration, require → requirements, graduate → graduation, admit → admission</li>
+        </ul>
+        <h4>🛡️ M2: Skimming & Scanning</h4>
+        <ul>
+          <li><b>Skimming:</b> อ่านเร็วหา <b>Main Idea / ภาพรวม</b> (ดูชื่อเรื่อง, ประโยคแรก/ท้ายย่อหน้า)</li>
+          <li><b>Scanning:</b> กวาดตาหา <b>ข้อมูลเฉพาะ</b> (ตัวเลข, วันที่, เวลา, ราคา, ชื่อสถานที่, ตัวพิมพ์ใหญ่)</li>
+        </ul>
+        <h4>🌳 M3: Understanding Paragraphs</h4>
+        <ul>
+          <li><b>Topic Sentence (Main Idea):</b> ประโยคสมบูรณ์ บอกหัวข้อ+ประเด็น ไม่กว้าง/แคบเกินไป มักมีคำว่า <i>many benefits, several problems, very important</i></li>
+          <li><b>Signal Words ของ SDs:</b><br>
+            - Order: <i>First, Second, Finally</i><br>
+            - Example: <i>For example, For instance, such as</i><br>
+            - Evidence/Fact: <i>Research shows that..., Studies found that...</i>
+          </li>
+          <li><b>Irrelevant Sentence:</b> ประโยคนอกเรื่องที่ไม่เกี่ยวกับ Main Idea ต้องตัดออก</li>
+        </ul>
+        <h4>🔗 M4: Connecting Ideas</h4>
+        <ul>
+          <li><b>and</b> (คล้อยตาม) | <b>but</b> (ขัดแย้ง)</li>
+          <li><b>because</b> + เหตุผล | <b>, so</b> + ผลลัพธ์ <i>(ห้ามใช้คู่กันในประโยคเดียว!)</i></li>
+          <li><b>Sequence:</b> <i>First, → Next, / Then, → Finally,</i></li>
+        </ul>
+      </div>
+
+      <!-- แท็บ 3: เลือกโหมดข้อสอบคู่ขนาน -->
+      <div id="mt-view-exam" class="hidden">
+        <div id="mt-exam-menu">
+          <p style="font-size:0.82rem; color:#cbd5e1; margin-top:0;">ฝึกทำฟรีไม่จำกัดรอบ ไม่เสีย HP มีเฉลยอธิบายทุกข้อ (ไม่กระทบคะแนนในชีต)</p>
+          <button class="btn-quest" style="padding:14px; font-size:0.98rem; background:linear-gradient(180deg, #f59e0b, #d97706); box-shadow:0 5px 0 #b45309;" onclick="playSound('click'); startMidtermExam('ALL')">🔥 จำลองสอบเต็มชุด (40 ข้อ • ครบ M1–M4)</button>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin:14px 0 4px 0;">หรือเลือกฝึกเจาะทีละบท (บทละ 10 ข้อ):</p>
+          <div class="prep-part-grid">
+            <button class="btn-quest" style="padding:10px; font-size:0.85rem; margin:0;" onclick="playSound('click'); startMidtermExam('M1')">⚔️ ฝึก M1 (10 ข้อ)</button>
+            <button class="btn-quest" style="padding:10px; font-size:0.85rem; margin:0; background:linear-gradient(180deg, var(--secondary), #2563eb);" onclick="playSound('click'); startMidtermExam('M2')">🛡️ ฝึก M2 (10 ข้อ)</button>
+            <button class="btn-quest" style="padding:10px; font-size:0.85rem; margin:0; background:linear-gradient(180deg, #10b981, #059669); box-shadow:0 5px 0 #047857;" onclick="playSound('click'); startMidtermExam('M3')">🌳 ฝึก M3 (10 ข้อ)</button>
+            <button class="btn-quest" style="padding:10px; font-size:0.85rem; margin:0; background:linear-gradient(180deg, #ec4899, #db2777); box-shadow:0 5px 0 #9d174d;" onclick="playSound('click'); startMidtermExam('M4')">🔗 ฝึก M4 (10 ข้อ)</button>
+          </div>
+        </div>
+        <div id="mt-exam-play" class="hidden"></div>
+      </div>
     </div>
   </div>
 
@@ -239,8 +331,17 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
       </div>
     </div>
     
-    <!-- ================= SIDE QUESTS (RELAX MINI-GAMES) ================= -->
     <div id="tab-side-quests" class="hidden">
+      <div class="quest-card" style="border-color: rgba(245, 158, 11, 0.5); background: linear-gradient(135deg, rgba(245,158,11,0.08), transparent);">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <span class="quest-status qs-pending">MIDTERM PREP</span>
+          <span style="font-size:0.75rem; color:#fde68a;">40 ข้อคู่ขนาน</span>
+        </div>
+        <h3 style="margin:0 0 6px 0;">🎯 ศูนย์ติวสอบกลางภาค (Blueprint + แนวข้อสอบ)</h3>
+        <p style="margin:0 0 12px 0; font-size:0.8rem; color:var(--text-muted);">สรุปเข้มข้น M1–M4 พร้อมข้อสอบคู่ขนานและเฉลยอธิบายละเอียด</p>
+        <button class="btn-quest" style="padding:10px 14px; font-size:0.95rem; background:linear-gradient(180deg, #f59e0b, #d97706); box-shadow:0 6px 0 #b45309;" onclick="playSound('click'); openMidtermCenter()">เปิดศูนย์ติวกลางภาค 🚀</button>
+      </div>
+
       <div class="quest-card" style="border-color: rgba(167, 139, 250, 0.4);">
         <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
           <span class="quest-status qs-done">RELAX • ไม่จับเวลา</span>
@@ -326,7 +427,7 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
     <button class="btn-quest" style="background: linear-gradient(180deg, #64748b, #475569); box-shadow: 0 6px 0 #334155;" onclick="playSound('click'); switchNavTab('inventory')">⬅️ ปิดและกลับไปคลังทรัพยากร</button>
   </div>
 
-  <!-- ================= BATTLE SCREEN (ข้อสอบ) ================= -->
+  <!-- ================= BATTLE SCREEN (ข้อสอบหลัก) ================= -->
   <div id="screen-game" class="hidden" style="margin-top: 45px;">
     <div style="display:flex; justify-content:space-between; align-items:center; background: rgba(30,41,59,0.8); padding: 12px 20px; border-radius: 16px; border: 1.5px solid var(--border); margin-bottom:14px;">
       <div style="display:flex; flex-direction:column; align-items:center;"><span style="font-size:0.7rem; color:var(--text-muted);">HP</span><span style="font-size:1.2rem; color:var(--danger);" id="hud-hp">❤️❤️❤️</span></div>
@@ -368,7 +469,6 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
       <p style="font-size: 1.1rem; margin: 4px 0;">ตอบถูก <b id="end-correct" style="color:var(--success)">0</b> จาก <span id="end-total">15</span> ข้อ</p>
     </div>
 
-    <!-- ปุ่มและกล่องสรุปข้อที่ตอบผิด -->
     <button class="btn-quest hidden" id="btn-review-wrong" style="padding:10px; font-size:0.9rem; background: linear-gradient(180deg, #334155, #1e293b); box-shadow: 0 4px 0 #0f172a; margin-bottom:8px;" onclick="playSound('click'); toggleWrongReview()">📝 ดูข้อที่ตอบผิด</button>
     <div id="wrong-review-box" class="review-box hidden"></div>
 
@@ -407,6 +507,7 @@ const JSON_URLS = {
   M3: "https://raw.githubusercontent.com/Paloliiz/english4futurestudies2-69/refs/heads/main/module3.json",
   M4: "https://raw.githubusercontent.com/Paloliiz/english4futurestudies2-69/refs/heads/main/module4.json"
 };
+const MIDTERM_JSON_URL = "https://raw.githubusercontent.com/Paloliiz/english4futurestudies2-69/refs/heads/main/midterm_prep.json";
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxOknhio71rK1NiESL2JLzQTt-qLfArXUZl4y4e8vhwtuFa8UuBrwKU4BID6Wn--ZueSw/exec"; 
 
 const MODULES_META = [
@@ -424,6 +525,12 @@ const SKIN_NAMES = {
 
 /* ================== ข้อมูลประกาศและประวัติอัปเดต ================== */
 const ANNOUNCEMENTS = [
+  {
+    date: "2026-12-18",
+    tag: "MIDTERM",
+    title: "เปิดศูนย์ติวสอบกลางภาค + ข้อสอบคู่ขนาน 40 ข้อ!",
+    desc: "ดูผังออกสอบ (Test Blueprint) อ่านสรุปเข้มข้น M1–M4 และฝึกทำข้อสอบคู่ขนานพร้อมเฉลยละเอียดได้ฟรีไม่จำกัดรอบ"
+  },
   {
     date: "2026-12-17",
     tag: "FIX",
@@ -486,6 +593,121 @@ window.onload = () => {
   }
 };
 
+/* ================== ศูนย์ติวสอบกลางภาค (Midterm Prep) ================== */
+let mtState = { questions: [], idx: 0, correct: 0, wrongList: [] };
+
+function openMidtermCenter() {
+  switchNavTab('midterm');
+  switchMidtermTab('bp');
+}
+
+function switchMidtermTab(tab) {
+  ['bp', 'sum', 'exam'].forEach(t => {
+    $(`mt-tab-${t}`).classList.toggle('active', t === tab);
+    if (t === tab) show(`mt-view-${t}`); else hide(`mt-view-${t}`);
+  });
+  if (tab === 'exam') { show('mt-exam-menu'); hide('mt-exam-play'); }
+}
+
+async function startMidtermExam(filterPart) {
+  hide('mt-exam-menu');
+  show('mt-exam-play');
+  $("mt-exam-play").innerHTML = `<div style="text-align:center; padding:30px; color:var(--primary);">กำลังโหลดชุดข้อสอบคู่ขนาน...</div>`;
+
+  try {
+    const res = await fetch(MIDTERM_JSON_URL);
+    const bank = await res.json();
+    let list = (filterPart === 'ALL') ? [...bank] : bank.filter(q => q.part === filterPart);
+    list = list.map(q => ({ ...q, choices: shuffleArray(q.choices) }));
+    mtState = { questions: list, idx: 0, correct: 0, wrongList: [], filterPart };
+    renderMidtermQuestion();
+  } catch (e) {
+    $("mt-exam-play").innerHTML = `<p style="color:var(--danger); text-align:center;">โหลดข้อสอบไม่สำเร็จ กรุณาตรวจสอบว่าอัปโหลดไฟล์ <b>midterm_prep.json</b> บน GitHub แล้ว</p><button class="btn-quest" onclick="switchMidtermTab('exam')">กลับ</button>`;
+  }
+}
+
+function renderMidtermQuestion() {
+  const q = mtState.questions[mtState.idx];
+  const letters = ['A', 'B', 'C', 'D'];
+  $("mt-exam-play").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.8rem;">
+      <span class="quest-status qs-done">${q.part} • ข้อ ${mtState.idx + 1}/${mtState.questions.length}</span>
+      <span style="color:var(--success); font-weight:700;">ถูกแล้ว: ${mtState.correct}</span>
+    </div>
+    ${q.ctx ? `<div style="font-size:0.82rem; background:rgba(0,0,0,0.3); padding:10px; border-radius:10px; color:#cbd5e1; line-height:1.45; max-height:150px; overflow-y:auto; margin-bottom:12px; border-left:3px solid var(--warning);">${q.ctx}</div>` : ''}
+    <div style="font-size:1rem; font-weight:600; line-height:1.5; margin-bottom:14px;">${q.q}</div>
+    <div class="opt-grid" id="mt-opts">
+      ${q.choices.map((c, i) => `<button class="opt-btn" style="padding:12px 14px; font-size:0.92rem;" onclick="answerMidterm(${i}, this)"><b>${letters[i]}.</b> ${c}</button>`).join('')}
+    </div>
+    <div id="mt-exp" class="prep-exp-box hidden"></div>
+    <button id="mt-next-btn" class="btn-quest hidden" style="padding:12px; font-size:0.95rem;" onclick="playSound('click'); nextMidtermQuestion()">ข้อถัดไป →</button>
+  `;
+}
+
+function answerMidterm(choiceIdx, btn) {
+  const q = mtState.questions[mtState.idx];
+  const chosen = q.choices[choiceIdx];
+  const btns = document.querySelectorAll('#mt-opts .opt-btn');
+  btns.forEach(b => b.disabled = true);
+
+  if (chosen === q.a) {
+    btn.classList.add('correct');
+    playSound('correct');
+    mtState.correct++;
+  } else {
+    btn.classList.add('wrong');
+    playSound('wrong');
+    btns.forEach((b, i) => { if (q.choices[i] === q.a) b.classList.add('correct'); });
+    mtState.wrongList.push({ q: q.q, chosen, correct: q.a, exp: q.exp });
+  }
+
+  $("mt-exp").innerHTML = `💡 <b>คำอธิบาย:</b> ${q.exp || 'เฉลยคือ ' + q.a}`;
+  show('mt-exp');
+  $("mt-next-btn").innerText = (mtState.idx + 1 < mtState.questions.length) ? "ข้อถัดไป →" : "ดูสรุปผลคะแนน 🎯";
+  show('mt-next-btn');
+}
+
+function nextMidtermQuestion() {
+  mtState.idx++;
+  if (mtState.idx < mtState.questions.length) renderMidtermQuestion();
+  else renderMidtermResult();
+}
+
+function renderMidtermResult() {
+  playSound('victory');
+  const total = mtState.questions.length;
+  const pct = Math.round((mtState.correct / total) * 100);
+  const raw20 = ((mtState.correct / total) * 20).toFixed(1);
+
+  let wrongHtml = "";
+  if (mtState.wrongList.length > 0) {
+    wrongHtml = `
+      <div style="text-align:left; font-size:0.85rem; font-weight:600; color:var(--warning); margin-top:14px;">📝 ทบทวนข้อที่ตอบผิด (${mtState.wrongList.length} ข้อ):</div>
+      <div class="review-box">
+        ${mtState.wrongList.map((w, i) => `
+          <div class="review-item">
+            <div style="color:#fff;"><b>${i + 1}.</b> ${w.q}</div>
+            <div style="color:#fca5a5;">❌ ที่ตอบ: ${w.chosen}</div>
+            <div style="color:#6ee7b7;">✅ เฉลย: <b>${w.correct}</b></div>
+            <div style="color:#bae6fd; font-size:0.76rem;">💡 ${w.exp}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  $("mt-exam-play").innerHTML = `
+    <div style="text-align:center;">
+      <div style="font-size:3rem;">🎯</div>
+      <h3 style="margin:6px 0; color:var(--success);">ฝึกทำข้อสอบคู่ขนานเสร็จสิ้น!</h3>
+      <h1 style="font-size:2.5rem; margin:6px 0;">${mtState.correct} / ${total} <span style="font-size:1rem; color:var(--warning);">(${pct}%)</span></h1>
+      <p style="font-size:0.85rem; color:#cbd5e1; margin:0 0 12px 0;">เทียบเป็นคะแนนสอบกลางภาค: <b>${raw20} / 20 คะแนน</b></p>
+      ${wrongHtml}
+      <button class="btn-quest" style="padding:12px; font-size:0.95rem;" onclick="playSound('click'); switchMidtermTab('exam')">🔄 เลือกฝึกชุดอื่น / ทำซ้ำ</button>
+    </div>
+  `;
+}
+
 /* ================== ระบบประกาศและนับวัน ================== */
 function formatDaysAgo(dateStr) {
   const today = new Date();
@@ -544,15 +766,9 @@ function toggleAnnHistory() {
 function updateMuteUI() {
   const btn = $("btn-mute");
   if (!btn) return;
-  if (isMuted) {
-    btn.innerText = "🔇 ปิดเสียง";
-    btn.classList.add("muted");
-  } else {
-    btn.innerText = "🔊 เปิดเสียง";
-    btn.classList.remove("muted");
-  }
+  if (isMuted) { btn.innerText = "🔇 ปิดเสียง"; btn.classList.add("muted"); }
+  else { btn.innerText = "🔊 เปิดเสียง"; btn.classList.remove("muted"); }
 }
-
 function toggleMute() {
   isMuted = !isMuted;
   localStorage.setItem('uniquest_muted', isMuted);
@@ -598,13 +814,9 @@ function playSound(type) {
 /* ================== ระบบคลังไอเทม + Cloud Sync ================== */
 function getInventoryPayload() {
   return {
-    glasses: currentStudent.glasses,
-    freeze: currentStudent.freeze,
-    potion: currentStudent.potion,
-    shield: currentStudent.shield,
-    swap: currentStudent.swap,
-    avatar: currentStudent.avatar,
-    unlockedAvatars: currentStudent.unlockedAvatars
+    glasses: currentStudent.glasses, freeze: currentStudent.freeze, potion: currentStudent.potion,
+    shield: currentStudent.shield, swap: currentStudent.swap,
+    avatar: currentStudent.avatar, unlockedAvatars: currentStudent.unlockedAvatars
   };
 }
 
@@ -755,7 +967,7 @@ function switchNavTab(tab) {
   const targetNav = document.querySelector(`.nav-item[onclick*="switchNavTab('${tab}')"]`);
   if(targetNav) targetNav.classList.add('active');
   
-  ['dashboard', 'quests', 'inventory', 'ranking', 'game', 'end', 'resource', 'minigame', 'login'].forEach(name => hide('screen-' + name));
+  ['dashboard', 'quests', 'inventory', 'ranking', 'game', 'end', 'resource', 'minigame', 'login', 'midterm'].forEach(name => hide('screen-' + name));
   show('screen-' + tab);
   
   if(tab === 'game' || tab === 'login' || tab === 'end' || tab === 'minigame') hide('bottom-bar');
@@ -1194,7 +1406,6 @@ function renderQuestion() {
     optCont.appendChild(btn);
   });
   updateHelperBar();
-  // ข้อที่มีบทอ่าน (Reading) ให้เวลา 40 วินาที, ข้อทั่วไป 15 วินาที
   startTimer(q.ctx ? 40 : 15);
 }
 
@@ -1211,11 +1422,7 @@ function handleAnswer(selectedChoice, btnElement) {
     if(btnElement) btnElement.classList.add("wrong");
     document.querySelectorAll('.opt-btn').forEach(b => { if(b.innerText === q.a) b.classList.add("correct"); });
 
-    gameState.wrongList.push({
-      q: q.q,
-      chosen: selectedChoice || "⏰ หมดเวลา",
-      correct: q.a
-    });
+    gameState.wrongList.push({ q: q.q, chosen: selectedChoice || "⏰ หมดเวลา", correct: q.a });
 
     if (gameState.shieldActive) {
       playSound('gacha');
