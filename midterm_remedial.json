@@ -8,7 +8,8 @@
       "dormitory",
       "scholarship",
       "timetable"
-    ]
+    ],
+    "exp": "scholarship แปลว่า ทุนการศึกษา (เงินช่วยเหลือค่าเล่าเรียน)"
   },
   {
     "part": "M1",
@@ -19,7 +20,8 @@
       "professor",
       "lecturer",
       "assignment"
-    ]
+    ],
+    "exp": "undergraduate แปลว่า นักศึกษาระดับปริญญาตรี"
   },
   {
     "part": "M1",
@@ -30,7 +32,8 @@
       "pay",
       "submit",
       "live"
-    ]
+    ],
+    "exp": "submit an assignment แปลว่า ส่งงานที่ได้รับมอบหมาย"
   },
   {
     "part": "M1",
@@ -41,7 +44,8 @@
       "pass an exam",
       "attend a lecture",
       "get a degree"
-    ]
+    ],
+    "exp": "meet the deadline แปลว่า ส่งงานให้ทันกำหนดเวลา"
   },
   {
     "part": "M1",
@@ -52,7 +56,8 @@
       "applicant",
       "application",
       "applied"
-    ]
+    ],
+    "exp": "application form แปลว่า แบบฟอร์มใบสมัคร"
   },
   {
     "part": "M2",
@@ -63,7 +68,8 @@
       "To read quickly to get the main idea or general overview",
       "To memorize every word",
       "To check spelling mistakes"
-    ]
+    ],
+    "exp": "Skimming คือการอ่านเร็วเพื่อหาใจความหลักหรือภาพรวมของเรื่อง"
   },
   {
     "part": "M2",
@@ -74,7 +80,8 @@
       "Scanning",
       "Summarizing",
       "Paraphrasing"
-    ]
+    ],
+    "exp": "Scanning คือการกวาดสายตาหาข้อมูลเฉพาะ เช่น ราคา ตัวเลข วันที่"
   },
   {
     "part": "M2",
@@ -86,7 +93,8 @@
       "Bangsaen Campus",
       "Salaya Campus"
     ],
-    "ctx": "<b>Burapha University Open House 2026</b><br>Date: Saturday, Nov 14, 2026 | Time: 8:30 AM – 4:00 PM<br>Venue: Main Auditorium, Bangsaen Campus, Chonburi<br>Fee: Free for high school students (General Public: 100 Baht)<br>Activities: 15 faculty booths, Campus tour"
+    "ctx": "<b>Burapha University Open House 2026</b><br>Date: Saturday, Nov 14, 2026 | Time: 8:30 AM – 4:00 PM<br>Venue: Main Auditorium, Bangsaen Campus, Chonburi<br>Fee: Free for high school students (General Public: 100 Baht)<br>Activities: 15 faculty booths, Campus tour",
+    "exp": "ดูจากคำว่า Venue (สถานที่) ในประกาศ → Bangsaen Campus"
   },
   {
     "part": "M2",
@@ -98,7 +106,8 @@
       "200 Baht",
       "500 Baht"
     ],
-    "ctx": "<b>Burapha University Open House 2026</b><br>Date: Saturday, Nov 14, 2026 | Time: 8:30 AM – 4:00 PM<br>Venue: Main Auditorium, Bangsaen Campus, Chonburi<br>Fee: Free for high school students (General Public: 100 Baht)<br>Activities: 15 faculty booths, Campus tour"
+    "ctx": "<b>Burapha University Open House 2026</b><br>Date: Saturday, Nov 14, 2026 | Time: 8:30 AM – 4:00 PM<br>Venue: Main Auditorium, Bangsaen Campus, Chonburi<br>Fee: Free for high school students (General Public: 100 Baht)<br>Activities: 15 faculty booths, Campus tour",
+    "exp": "ดูจากคำว่า Fee → Free for high school students (ม.6 เข้าฟรี)"
   },
   {
     "part": "M2",
@@ -110,7 +119,8 @@
       "February 2, 1943",
       "November 14, 1943"
     ],
-    "ctx": "<b>Kasetsart University (KU)</b><br>KU is a public university founded on February 2, 1943. It has four main campuses, with the main campus in Bangkhen, Bangkok. The university's color is green."
+    "ctx": "<b>Kasetsart University (KU)</b><br>KU is a public university founded on February 2, 1943. It has four main campuses, with the main campus in Bangkhen, Bangkok. The university's color is green.",
+    "exp": "ดูจากปีที่ก่อตั้ง (founded on) → February 2, 1943"
   },
   {
     "part": "M3",
@@ -121,7 +131,8 @@
       "A list of random examples",
       "A sentence not related to the topic",
       "The longest sentence"
-    ]
+    ],
+    "exp": "Main Idea คือประเด็นหลักหรือความคิดที่สำคัญที่สุดของย่อหน้า"
   },
   {
     "part": "M3",
@@ -132,7 +143,8 @@
       "Exercise helps reduce stress.",
       "Good university life",
       "Studying in a group has many benefits."
-    ]
+    ],
+    "exp": "Good university life เป็นเพียงกลุ่มคำ (ไม่มีกริยา) จึงไม่ใช่ประโยคสมบูรณ์"
   },
   {
     "part": "M3",
@@ -143,7 +155,8 @@
       "Order",
       "Example",
       "Statistic"
-    ]
+    ],
+    "exp": "For example, For instance, such as ใช้ยกตัวอย่าง (Example)"
   },
   {
     "part": "M3",
@@ -155,7 +168,8 @@
       "Sentence 3",
       "Sentence 4"
     ],
-    "ctx": "(1) Eating breakfast is very important for students. (2) First, it gives them energy. (3) Second, research shows it helps them concentrate better. (4) Coffee is a popular drink among office workers. (5) Therefore, students should never skip breakfast."
+    "ctx": "(1) Eating breakfast is very important for students. (2) First, it gives them energy. (3) Second, research shows it helps them concentrate better. (4) Coffee is a popular drink among office workers. (5) Therefore, students should never skip breakfast.",
+    "exp": "ประโยคที่ 4 พูดเรื่องกาแฟของคนทำงานออฟฟิศ ไม่เกี่ยวกับอาหารเช้าของนักเรียน"
   },
   {
     "part": "M3",
@@ -166,7 +180,8 @@
       "Example",
       "Contrast",
       "Topic"
-    ]
+    ],
+    "exp": "research shows that... เป็นการอ้างอิงหลักฐาน/งานวิจัย (Fact / Evidence)"
   },
   {
     "part": "M4",
@@ -177,7 +192,8 @@
       "but",
       "so",
       "because"
-    ]
+    ],
+    "exp": "but (แต่) ใช้เชื่อมข้อความที่ขัดแย้งกัน (Contrast)"
   },
   {
     "part": "M4",
@@ -188,7 +204,8 @@
       "but",
       "because",
       "and"
-    ]
+    ],
+    "exp": "ข้างหลังคือเหตุผล (ต้องเตรียมสอบ) → ใช้ because"
   },
   {
     "part": "M4",
@@ -199,7 +216,8 @@
       "but",
       "so",
       "and"
-    ]
+    ],
+    "exp": "ข้างหลังคือผลลัพธ์ (ไปโรงเรียนสาย) → ใช้ so"
   },
   {
     "part": "M4",
@@ -210,7 +228,8 @@
       "I stayed at home so it rained heavily.",
       "It rained heavily, so I stayed at home.",
       "Because it rained heavily, but I stayed at home."
-    ]
+    ],
+    "exp": "ห้ามใช้ because กับ so คู่กันในประโยคเดียว และ so ต้องนำหน้าผลลัพธ์"
   },
   {
     "part": "M4",
@@ -221,6 +240,7 @@
       "Next,",
       "Then,",
       "Finally,"
-    ]
+    ],
+    "exp": "Finally, (สุดท้ายนี้) ใช้ในขั้นตอนสุดท้ายของกระบวนการ"
   }
 ]
