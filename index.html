@@ -536,7 +536,14 @@ let isMuted = localStorage.getItem('uniquest_muted') === 'true';
 const $ = id => document.getElementById(id);
 const show = id => $(id)?.classList.remove('hidden');
 const hide = id => $(id)?.classList.add('hidden');
-const shuffleArray = arr => [...arr].sort(() => Math.random() - 0.5);
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 window.onload = () => {
   updateMuteUI();
@@ -565,6 +572,7 @@ function updateDashMidtermBadge() {
 }
 
 function openMidtermResult() {
+  stopRemedialCooldownTimer();
   switchNavTab('midterm-result');
   const body = $("midterm-result-body");
 
@@ -614,13 +622,38 @@ function openMidtermResult() {
         <b>📌 กติกาการสอบซ่อม (เปิดระบบ Anti-Cheat 🛡️):</b><br>
         1. ข้อสอบปรนัย <b>40 ข้อ</b> จับเวลารวม <b>40 นาที</b> ต้องผ่าน <b>80% (32/40 ข้อ)</b><br>
         2. มี <b>🗂️ หน้าต่างข้อ</b> ให้ย้อนกลับไปตรวจสอบหรือเปลี่ยนคำตอบได้ทุกข้อก่อนกดส่ง<br>
-        3. <b>ห้ามสลับหน้าจอ/ออกจากแอป</b> (เตือน 2 ครั้ง ครั้งที่ 3 ยุติการสอบทันที) และปิดการคัดลอกข้อความ<br>
+        3. <b>สุ่มสลับข้อและสลับช้อยส์ใหม่ทุกรอบ</b> + ห้ามสลับหน้าจอ (ครบ 3 ครั้งยุติการสอบทันที) + ปิดคัดลอก<br>
         4. ถึงเกณฑ์ 80% แล้วต้องผ่าน <b>🔥 คำถามวัดใจข้อสุดท้าย</b> จากนั้นระบบบันทึก <b>"ผ่านซ่อมแล้ว ✅"</b> ให้ครูทันที
       </div>
       <button class="btn-quest" id="btn-start-remedial" style="background:linear-gradient(180deg, #f59e0b, #d97706); box-shadow:0 5px 0 #b45309;" ${remainSec > 0 ? 'disabled' : ''} onclick="playSound('click'); startRemedialExam()">
-        ${remainSec > 0 ? `⏳ รอสอบใหม่ในอีก ${remainSec} วินาที` : '🛠️ เข้าสู่ระบบสอบซ่อม'}
+        ${remainSec > 0 ? `⏳ รอสอบใหม่ในอีก ${formatMMSS(remainSec)} (${remainSec} วินาที)` : '🛠️ เข้าสู่ระบบสอบซ่อม'}
       </button>`;
+    if (remainSec > 0) startRemedialCooldownTimer(cooldownEnd);
   }
+}
+
+let remCooldownInterval = null;
+function stopRemedialCooldownTimer() {
+  if (remCooldownInterval) {
+    clearInterval(remCooldownInterval);
+    remCooldownInterval = null;
+  }
+}
+function startRemedialCooldownTimer(cooldownEnd) {
+  stopRemedialCooldownTimer();
+  remCooldownInterval = setInterval(() => {
+    const btn = $("btn-start-remedial");
+    if (!btn) { stopRemedialCooldownTimer(); return; }
+    const sec = Math.max(0, Math.ceil((cooldownEnd - Date.now()) / 1000));
+    if (sec > 0) {
+      btn.disabled = true;
+      btn.innerText = `⏳ รอสอบใหม่ในอีก ${formatMMSS(sec)} (${sec} วินาที)`;
+    } else {
+      stopRemedialCooldownTimer();
+      btn.disabled = false;
+      btn.innerText = '🛠️ เข้าสู่ระบบสอบซ่อม';
+    }
+  }, 500);
 }
 
 function claimMidtermBonus() {
@@ -634,9 +667,10 @@ function claimMidtermBonus() {
   if (btn) { btn.disabled = true; btn.innerText = "ได้รับ 🛡️ โล่กันพลาด +1 แล้ว ✓"; }
 }
 
-let remState = { questions: [], answers: [], idx: 0, correct: 0, wrongList: [], active: false, tabSwitches: 0, lastBlurAt: 0, navOpen: false };
+let remState = { questions: [], answers: [], idx: 0, correct: 0, correctList: [], wrongByPart: {}, active: false, tabSwitches: 0, lastBlurAt: 0, navOpen: false };
 let remTimerInterval = null;
 let remTotalSec = 40 * 60; // จับเวลารวม 40 นาที (2,400 วินาที)
+let remEndTimestamp = 0;
 
 function formatMMSS(sec) {
   const s = Math.max(0, sec);
@@ -697,8 +731,9 @@ function stopRemedialAntiCheat() {
 function startRemedialTotalTimer() {
   clearInterval(remTimerInterval);
   remTotalSec = 40 * 60; // 40 นาทีรวมทั้งหมด
+  remEndTimestamp = Date.now() + (40 * 60 * 1000);
   remTimerInterval = setInterval(() => {
-    remTotalSec--;
+    remTotalSec = Math.max(0, Math.ceil((remEndTimestamp - Date.now()) / 1000));
     const bar = $("rem-timer-fill");
     const txt = $("rem-timer-txt");
     if (bar) {
@@ -716,24 +751,43 @@ function startRemedialTotalTimer() {
       alert("⏰ หมดเวลาสอบ 40 นาทีแล้ว! ระบบจะส่งคำตอบทั้งหมดที่ทำไว้ให้อัตโนมัติ");
       gradeAndFinishRemedial();
     }
-  }, 1000);
+  }, 500);
 }
 
 function buildRemedialReviewHTML() {
   const total = remState.questions.length;
-  if (!remState.wrongList || remState.wrongList.length === 0) {
-    return `<div style="font-size:0.82rem; color:var(--success); margin:10px 0;">🌟 ยอดเยี่ยมมาก! ไม่มีข้อที่ตอบผิดเลย (${total}/${total})</div>`;
+  const cList = remState.correctList || [];
+  const wrongCount = total - cList.length;
+
+  let wrongSummaryHtml = "";
+  if (wrongCount > 0) {
+    const partBadges = Object.entries(remState.wrongByPart || {})
+      .map(([part, cnt]) => `<span style="display:inline-block; background:rgba(239,68,68,0.18); border:1px solid rgba(239,68,68,0.4); color:#fca5a5; padding:2px 8px; border-radius:8px; margin:2px; font-size:0.75rem;">${part}: ผิด ${cnt} ข้อ</span>`)
+      .join('');
+    wrongSummaryHtml = `
+      <div style="background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.3); border-radius:12px; padding:10px; margin:10px 0; font-size:0.78rem; color:#fca5a5; text-align:left;">
+        <div style="font-weight:600; margin-bottom:4px;">🔒 ข้อที่ตอบผิด (${wrongCount} ข้อ) — ระบบซ่อนเฉลยเพื่อป้องกันการจำคำตอบ</div>
+        <div style="color:#cbd5e1; margin-bottom:4px;">บทเรียนที่ควรกลับไปทบทวนเพิ่ม:</div>
+        <div>${partBadges}</div>
+      </div>
+    `;
   }
-  const itemsHtml = remState.wrongList.map((w, i) => `
+
+  if (cList.length === 0) {
+    return `${wrongSummaryHtml}<div style="font-size:0.82rem; color:var(--text-muted); margin:8px 0;">ยังไม่มีข้อที่ตอบถูก ลองกลับไปทบทวนในศูนย์ติวกลางภาคก่อนนะ!</div>`;
+  }
+
+  const itemsHtml = cList.map(c => `
     <div class="review-item">
-      <div style="color:#fff; margin-bottom:3px;"><b>ข้อ ${w.num}.</b> ${w.q}</div>
-      <div style="color:#fca5a5;">❌ ที่ตอบ: ${w.chosen}</div>
-      <div style="color:#6ee7b7;">✅ เฉลย: <b>${w.correct}</b></div>
-      ${w.exp ? `<div style="color:#bae6fd; font-size:0.76rem; margin-top:2px;">💡 ${w.exp}</div>` : ''}
+      <div style="color:#fff; margin-bottom:3px;"><b>ข้อ ${c.num}.</b> <span style="font-size:0.72rem; color:var(--ice);">[${c.part}]</span> ${c.q}</div>
+      <div style="color:#6ee7b7;">✅ คำตอบที่ถูก: <b>${c.correct}</b></div>
+      ${c.exp ? `<div style="color:#bae6fd; font-size:0.76rem; margin-top:2px;">💡 ${c.exp}</div>` : ''}
     </div>
   `).join('');
+
   return `
-    <button class="btn-quest" id="btn-rem-review" style="padding:10px; font-size:0.9rem; background:linear-gradient(180deg, #334155, #1e293b); box-shadow:0 4px 0 #0f172a; margin-top:10px;" onclick="playSound('click'); toggleRemedialReview()">📝 ทบทวนข้อที่ตอบผิด (${remState.wrongList.length} ข้อ) ▾</button>
+    ${wrongSummaryHtml}
+    <button class="btn-quest" id="btn-rem-review" style="padding:10px; font-size:0.9rem; background:linear-gradient(180deg, #065f46, #047857); box-shadow:0 4px 0 #064e3b; margin-top:6px;" onclick="playSound('click'); toggleRemedialReview()">✅ ดูเฉลยเฉพาะข้อที่ตอบถูก (${cList.length} ข้อ) ▾</button>
     <div id="rem-review-box" class="review-box hidden">${itemsHtml}</div>
   `;
 }
@@ -743,7 +797,8 @@ function toggleRemedialReview() {
   const btn = $("btn-rem-review");
   if (!box || !btn) return;
   const isHidden = box.classList.toggle("hidden");
-  btn.innerText = isHidden ? `📝 ทบทวนข้อที่ตอบผิด (${remState.wrongList.length} ข้อ) ▾` : `📝 ซ่อนรายการทบทวนข้อผิด ▴`;
+  const cnt = (remState.correctList || []).length;
+  btn.innerText = isHidden ? `✅ ดูเฉลยเฉพาะข้อที่ตอบถูก (${cnt} ข้อ) ▾` : `✅ ซ่อนข้อที่ตอบถูก ▴`;
 }
 
 async function startRemedialExam() {
@@ -756,7 +811,7 @@ async function startRemedialExam() {
     remState = {
       questions: list,
       answers: new Array(list.length).fill(null),
-      idx: 0, correct: 0, wrongList: [],
+      idx: 0, correct: 0, correctList: [], wrongByPart: {},
       active: false, tabSwitches: 0, lastBlurAt: 0, navOpen: false
     };
     startRemedialAntiCheat();
@@ -872,25 +927,28 @@ function gradeAndFinishRemedial() {
   stopRemedialAntiCheat();
   const total = remState.questions.length;
   let correct = 0;
-  const wrongList = [];
+  const correctList = [];
+  const wrongByPart = {};
 
   remState.questions.forEach((q, i) => {
     const chosen = remState.answers[i];
     if (chosen === q.a) {
       correct++;
-    } else {
-      wrongList.push({
+      correctList.push({
         num: i + 1,
+        part: q.part,
         q: q.q,
-        chosen: chosen || "ไม่ได้ตอบ",
         correct: q.a,
         exp: q.exp || ""
       });
+    } else {
+      wrongByPart[q.part] = (wrongByPart[q.part] || 0) + 1;
     }
   });
 
   remState.correct = correct;
-  remState.wrongList = wrongList;
+  remState.correctList = correctList;
+  remState.wrongByPart = wrongByPart;
   const pct = Math.round((correct / total) * 100);
 
   if (pct >= 80) {
@@ -904,7 +962,7 @@ function gradeAndFinishRemedial() {
         <div style="font-size:3.2rem;">😢</div>
         <h3 style="color:var(--danger); margin:8px 0;">ยังไม่ผ่านเกณฑ์ 80%</h3>
         <h1 style="font-size:2.4rem; margin:6px 0;">${correct} / ${total} (${pct}%)</h1>
-        <p style="font-size:0.82rem; color:#cbd5e1;">ต้องได้อย่างน้อย <b>32 / 40 ข้อ (80%)</b> กดดูทบทวนข้อที่ตอบผิดด้านล่างก่อน แล้วค่อยมาสอบใหม่ในอีก 2 นาทีนะ!</p>
+        <p style="font-size:0.82rem; color:#cbd5e1;">ต้องได้อย่างน้อย <b>32 / 40 ข้อ (80%)</b> ระบบจะแสดงเฉพาะข้อที่ตอบถูกและสรุปบทที่พลาด เพื่อให้กลับไปทบทวนก่อนสอบใหม่ในอีก 2 นาที!</p>
         ${buildRemedialReviewHTML()}
         <button class="btn-quest" style="margin-top:12px;" onclick="openMidtermResult()">กลับหน้าผลสอบ</button>
       </div>`;
@@ -1203,6 +1261,7 @@ function updatePlayerStats() {
 }
 
 function switchNavTab(tab) {
+  if (tab !== 'midterm-result') stopRemedialCooldownTimer();
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
   document.querySelector(`.nav-item[onclick*="switchNavTab('${tab}')"]`)?.classList.add('active');
   ['dashboard', 'quests', 'inventory', 'ranking', 'game', 'end', 'resource', 'minigame', 'login', 'midterm', 'midterm-result', 'remedial'].forEach(name => hide('screen-' + name));
