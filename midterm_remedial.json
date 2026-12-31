@@ -13,7 +13,7 @@
   },
   {
     "part": "M1",
-    "q": "A student studying for their first university degree is called an ________.",
+    "q": "A student who is studying for their first university degree is called an ________.",
     "a": "undergraduate",
     "choices": [
       "undergraduate",
@@ -22,6 +22,30 @@
       "assignment"
     ],
     "exp": "undergraduate แปลว่า นักศึกษาระดับปริญญาตรี"
+  },
+  {
+    "part": "M1",
+    "q": "My ________ is Computer Science because I love coding and technology.",
+    "a": "major",
+    "choices": [
+      "campus",
+      "major",
+      "library",
+      "semester"
+    ],
+    "exp": "major แปลว่า วิชาเอก / สาขาวิชา"
+  },
+  {
+    "part": "M1",
+    "q": "The ________ at this private university is 45,000 baht per semester.",
+    "a": "tuition fee",
+    "choices": [
+      "tuition fee",
+      "textbook",
+      "grade",
+      "seminar"
+    ],
+    "exp": "tuition fee แปลว่า ค่าเล่าเรียน / ค่าเทอม"
   },
   {
     "part": "M1",
@@ -37,7 +61,7 @@
   },
   {
     "part": "M1",
-    "q": "Choose the correct collocation: 'To finish on time, you need to ________.'",
+    "q": "Choose the correct collocation: 'If you want to finish your project on time, you need to ________.'",
     "a": "meet the deadline",
     "choices": [
       "meet the deadline",
@@ -46,6 +70,18 @@
       "get a degree"
     ],
     "exp": "meet the deadline แปลว่า ส่งงานให้ทันกำหนดเวลา"
+  },
+  {
+    "part": "M1",
+    "q": "Choose the correct collocation: 'To make new friends on campus, you should ________ a club.'",
+    "a": "join",
+    "choices": [
+      "take",
+      "apply",
+      "register",
+      "join"
+    ],
+    "exp": "join a club แปลว่า เข้าร่วมชมรม"
   },
   {
     "part": "M1",
@@ -60,20 +96,44 @@
     "exp": "application form แปลว่า แบบฟอร์มใบสมัคร"
   },
   {
+    "part": "M1",
+    "q": "Online course ________ opens next Monday at 9:00 AM. (register)",
+    "a": "registration",
+    "choices": [
+      "register",
+      "registration",
+      "registered",
+      "registering"
+    ],
+    "exp": "ตำแหน่งประธานของประโยคต้องใช้คำนามคือ registration (การลงทะเบียน)"
+  },
+  {
+    "part": "M1",
+    "q": "________ to the Faculty of Medicine is very competitive every year. (admit)",
+    "a": "Admission",
+    "choices": [
+      "Admit",
+      "Admitted",
+      "Admission",
+      "Admitting"
+    ],
+    "exp": "Admission (คำนาม) แปลว่า การรับเข้าศึกษาต่อ"
+  },
+  {
     "part": "M2",
     "q": "What is the main purpose of 'Skimming'?",
     "a": "To read quickly to get the main idea or general overview",
     "choices": [
       "To find a specific phone number or date",
       "To read quickly to get the main idea or general overview",
-      "To memorize every word",
-      "To check spelling mistakes"
+      "To memorize every single word in the passage",
+      "To check spelling mistakes in a paragraph"
     ],
     "exp": "Skimming คือการอ่านเร็วเพื่อหาใจความหลักหรือภาพรวมของเรื่อง"
   },
   {
     "part": "M2",
-    "q": "Which technique should you use to find the ticket price on a poster?",
+    "q": "Which technique should you use to find the ticket price on a concert poster?",
     "a": "Scanning",
     "choices": [
       "Skimming",
@@ -81,11 +141,24 @@
       "Summarizing",
       "Paraphrasing"
     ],
-    "exp": "Scanning คือการกวาดสายตาหาข้อมูลเฉพาะ เช่น ราคา ตัวเลข วันที่"
+    "exp": "Scanning คือการกวาดสายตาเพื่อหาข้อมูลเฉพาะ เช่น ราคา ตัวเลข วันที่"
   },
   {
     "part": "M2",
-    "q": "Where will the Burapha University Open House 2026 take place?",
+    "q": "What is this text mainly about?",
+    "a": "A university open house event",
+    "choices": [
+      "A music concert at Bangsaen beach",
+      "A university open house event",
+      "A job interview training course",
+      "A scholarship exam schedule"
+    ],
+    "ctx": "<b>Burapha University Open House 2026</b><br><b>Date:</b> Saturday, November 14, 2026<br><b>Time:</b> 8:30 AM – 4:00 PM<br><b>Venue:</b> Main Auditorium, Bangsaen Campus, Chonburi<br><b>Registration Fee:</b> Free for all high school students (General Public: 100 Baht)<br><b>Activities:</b> Faculty booths (15 faculties), Campus tour, and Mock Interview Workshop<br><b>Contact:</b> 038-102-222 or www.buuopenhouse.ac.th",
+    "exp": "ดูจากหัวข้อประกาศ (Skimming) คืองานเปิดบ้านมหาวิทยาลัย (Open House)"
+  },
+  {
+    "part": "M2",
+    "q": "Where will the event take place?",
     "a": "Bangsaen Campus",
     "choices": [
       "Bangkok Campus",
@@ -93,12 +166,12 @@
       "Bangsaen Campus",
       "Salaya Campus"
     ],
-    "ctx": "<b>Burapha University Open House 2026</b><br>Date: Saturday, Nov 14, 2026 | Time: 8:30 AM – 4:00 PM<br>Venue: Main Auditorium, Bangsaen Campus, Chonburi<br>Fee: Free for high school students (General Public: 100 Baht)<br>Activities: 15 faculty booths, Campus tour",
-    "exp": "ดูจากคำว่า Venue (สถานที่) ในประกาศ → Bangsaen Campus"
+    "ctx": "<b>Burapha University Open House 2026</b><br><b>Date:</b> Saturday, November 14, 2026<br><b>Time:</b> 8:30 AM – 4:00 PM<br><b>Venue:</b> Main Auditorium, Bangsaen Campus, Chonburi<br><b>Registration Fee:</b> Free for all high school students (General Public: 100 Baht)<br><b>Activities:</b> Faculty booths (15 faculties), Campus tour, and Mock Interview Workshop<br><b>Contact:</b> 038-102-222 or www.buuopenhouse.ac.th",
+    "exp": "กวาดตาหาคำว่า Venue (สถานที่) → Bangsaen Campus"
   },
   {
     "part": "M2",
-    "q": "How much does a Grade 12 student pay to join the Open House?",
+    "q": "How much does a Grade 12 student have to pay to join this event?",
     "a": "Free (0 Baht)",
     "choices": [
       "Free (0 Baht)",
@@ -106,12 +179,38 @@
       "200 Baht",
       "500 Baht"
     ],
-    "ctx": "<b>Burapha University Open House 2026</b><br>Date: Saturday, Nov 14, 2026 | Time: 8:30 AM – 4:00 PM<br>Venue: Main Auditorium, Bangsaen Campus, Chonburi<br>Fee: Free for high school students (General Public: 100 Baht)<br>Activities: 15 faculty booths, Campus tour",
-    "exp": "ดูจากคำว่า Fee → Free for high school students (ม.6 เข้าฟรี)"
+    "ctx": "<b>Burapha University Open House 2026</b><br><b>Date:</b> Saturday, November 14, 2026<br><b>Time:</b> 8:30 AM – 4:00 PM<br><b>Venue:</b> Main Auditorium, Bangsaen Campus, Chonburi<br><b>Registration Fee:</b> Free for all high school students (General Public: 100 Baht)<br><b>Activities:</b> Faculty booths (15 faculties), Campus tour, and Mock Interview Workshop<br><b>Contact:</b> 038-102-222 or www.buuopenhouse.ac.th",
+    "exp": "ประกาศระบุว่า Free for all high school students (นักเรียน ม.ปลาย เข้าฟรี)"
   },
   {
     "part": "M2",
-    "q": "When was Kasetsart University (KU) founded?",
+    "q": "How many faculties will have booths at the event?",
+    "a": "15 faculties",
+    "choices": [
+      "14 faculties",
+      "15 faculties",
+      "19 faculties",
+      "26 faculties"
+    ],
+    "ctx": "<b>Burapha University Open House 2026</b><br><b>Date:</b> Saturday, November 14, 2026<br><b>Time:</b> 8:30 AM – 4:00 PM<br><b>Venue:</b> Main Auditorium, Bangsaen Campus, Chonburi<br><b>Registration Fee:</b> Free for all high school students (General Public: 100 Baht)<br><b>Activities:</b> Faculty booths (15 faculties), Campus tour, and Mock Interview Workshop<br><b>Contact:</b> 038-102-222 or www.buuopenhouse.ac.th",
+    "exp": "กวาดตาหาคำว่า Faculty booths → 15 faculties"
+  },
+  {
+    "part": "M2",
+    "q": "What is the main topic of this passage?",
+    "a": "General information about Kasetsart University",
+    "choices": [
+      "Agriculture in Thailand",
+      "General information about Kasetsart University",
+      "How to apply to Kasetsart University",
+      "The history of Bangkok"
+    ],
+    "ctx": "<b>Kasetsart University (KU)</b><br>Kasetsart University (KU) is a well-known public university in Thailand. It was founded on February 2, 1943, making it the third oldest university in the country. Originally, KU was famous for agriculture and forestry. Today, it has expanded to four main campuses, with the main campus located in Bangkhen, Bangkok. KU now offers programs in many fields, including engineering, economics, and science. The university's color is green.",
+    "exp": "บทความให้ข้อมูลทั่วไปเกี่ยวกับมหาวิทยาลัยเกษตรศาสตร์ (KU)"
+  },
+  {
+    "part": "M2",
+    "q": "When was Kasetsart University founded?",
     "a": "February 2, 1943",
     "choices": [
       "February 2, 1917",
@@ -119,8 +218,34 @@
       "February 2, 1943",
       "November 14, 1943"
     ],
-    "ctx": "<b>Kasetsart University (KU)</b><br>KU is a public university founded on February 2, 1943. It has four main campuses, with the main campus in Bangkhen, Bangkok. The university's color is green.",
-    "exp": "ดูจากปีที่ก่อตั้ง (founded on) → February 2, 1943"
+    "ctx": "<b>Kasetsart University (KU)</b><br>Kasetsart University (KU) is a well-known public university in Thailand. It was founded on February 2, 1943, making it the third oldest university in the country. Originally, KU was famous for agriculture and forestry. Today, it has expanded to four main campuses, with the main campus located in Bangkhen, Bangkok. KU now offers programs in many fields, including engineering, economics, and science. The university's color is green.",
+    "exp": "กวาดตาหาคำว่า founded on → February 2, 1943"
+  },
+  {
+    "part": "M2",
+    "q": "How many main campuses does KU have?",
+    "a": "4 campuses",
+    "choices": [
+      "2 campuses",
+      "3 campuses",
+      "4 campuses",
+      "15 campuses"
+    ],
+    "ctx": "<b>Kasetsart University (KU)</b><br>Kasetsart University (KU) is a well-known public university in Thailand. It was founded on February 2, 1943, making it the third oldest university in the country. Originally, KU was famous for agriculture and forestry. Today, it has expanded to four main campuses, with the main campus located in Bangkhen, Bangkok. KU now offers programs in many fields, including engineering, economics, and science. The university's color is green.",
+    "exp": "บทความระบุว่า expanded to four main campuses (4 วิทยาเขตหลัก)"
+  },
+  {
+    "part": "M2",
+    "q": "What is the university's color?",
+    "a": "Green",
+    "choices": [
+      "Pink",
+      "Yellow",
+      "Blue",
+      "Green"
+    ],
+    "ctx": "<b>Kasetsart University (KU)</b><br>Kasetsart University (KU) is a well-known public university in Thailand. It was founded on February 2, 1943, making it the third oldest university in the country. Originally, KU was famous for agriculture and forestry. Today, it has expanded to four main campuses, with the main campus located in Bangkhen, Bangkok. KU now offers programs in many fields, including engineering, economics, and science. The university's color is green.",
+    "exp": "ประโยคสุดท้ายระบุว่า The university's color is green."
   },
   {
     "part": "M3",
@@ -128,15 +253,15 @@
     "a": "The most important point that the writer wants to communicate",
     "choices": [
       "The most important point that the writer wants to communicate",
-      "A list of random examples",
-      "A sentence not related to the topic",
-      "The longest sentence"
+      "A list of random examples at the end of the text",
+      "A sentence that is not related to the topic",
+      "The longest sentence in the paragraph"
     ],
-    "exp": "Main Idea คือประเด็นหลักหรือความคิดที่สำคัญที่สุดของย่อหน้า"
+    "exp": "Main Idea คือประเด็นหลักหรือความคิดที่สำคัญที่สุดที่ผู้เขียนต้องการสื่อ"
   },
   {
     "part": "M3",
-    "q": "Which of the following is NOT a complete sentence (cannot be a Topic Sentence)?",
+    "q": "Which of the following is NOT a complete sentence (so it cannot be a Topic Sentence)?",
     "a": "Good university life",
     "choices": [
       "Reading books is a good habit.",
@@ -148,7 +273,19 @@
   },
   {
     "part": "M3",
-    "q": "The signal words 'For example', 'For instance', and 'such as' introduce which type of SD?",
+    "q": "Which key words often appear in a Topic Sentence to signal that details will follow?",
+    "a": "Many benefits / Several problems",
+    "choices": [
+      "For example / Such as",
+      "Many benefits / Several problems",
+      "Because / Since",
+      "Research shows that"
+    ],
+    "exp": "คำว่า many benefits / several problems มักอยู่ใน Topic Sentence เพื่อส่งสัญญาณว่าจะมีรายละเอียดตามมา"
+  },
+  {
+    "part": "M3",
+    "q": "The signal words 'For example', 'For instance', and 'such as' introduce which type of Supporting Detail?",
     "a": "Example",
     "choices": [
       "Reason",
@@ -156,11 +293,62 @@
       "Example",
       "Statistic"
     ],
-    "exp": "For example, For instance, such as ใช้ยกตัวอย่าง (Example)"
+    "exp": "For example, For instance, such as เป็นคำสัญญาณบอกตัวอย่าง (Example)"
   },
   {
     "part": "M3",
-    "q": "Which sentence is the Irrelevant Sentence in this paragraph?",
+    "q": "What is an 'Irrelevant Sentence'?",
+    "a": "A sentence that does not belong to the main idea",
+    "choices": [
+      "The first sentence of a paragraph",
+      "A sentence that explains the main idea",
+      "A sentence that does not belong to the main idea",
+      "A sentence with numbers and facts"
+    ],
+    "exp": "Irrelevant Sentence คือประโยคนอกเรื่องที่ไม่เกี่ยวข้องกับ Main Idea"
+  },
+  {
+    "part": "M3",
+    "q": "Which sentence is the Topic Sentence (Main Idea) of this paragraph?",
+    "a": "Sentence 1",
+    "choices": [
+      "Sentence 1",
+      "Sentence 2",
+      "Sentence 4",
+      "Sentence 5"
+    ],
+    "ctx": "(1) Learning English is useful for many reasons. (2) First, English is used in many countries, so you can communicate with people worldwide. (3) Second, most academic websites and online courses are in English. (4) For example, students can watch free university lectures on YouTube. (5) Finally, good English skills can help you get a better job in the future.",
+    "exp": "ประโยคที่ 1 บอกหัวข้อ (Learning English) + ประเด็น (useful for many reasons)"
+  },
+  {
+    "part": "M3",
+    "q": "What type of Supporting Detail is Sentence 4?",
+    "a": "Example",
+    "choices": [
+      "Main Idea",
+      "Example",
+      "Statistic",
+      "Irrelevant Sentence"
+    ],
+    "ctx": "(1) Learning English is useful for many reasons. (2) First, English is used in many countries, so you can communicate with people worldwide. (3) Second, most academic websites and online courses are in English. (4) For example, students can watch free university lectures on YouTube. (5) Finally, good English skills can help you get a better job in the future.",
+    "exp": "ประโยคที่ 4 ขึ้นต้นด้วย For example จึงเป็น Supporting Detail ชนิด Example"
+  },
+  {
+    "part": "M3",
+    "q": "Which word in Sentence 5 is a signal word for 'Order'?",
+    "a": "Finally",
+    "choices": [
+      "good",
+      "skills",
+      "Finally",
+      "future"
+    ],
+    "ctx": "(1) Learning English is useful for many reasons. (2) First, English is used in many countries, so you can communicate with people worldwide. (3) Second, most academic websites and online courses are in English. (4) For example, students can watch free university lectures on YouTube. (5) Finally, good English skills can help you get a better job in the future.",
+    "exp": "Finally (สุดท้าย) เป็นคำสัญญาณบอกลำดับ (Order)"
+  },
+  {
+    "part": "M3",
+    "q": "Which sentence is the Irrelevant Sentence (does not belong in this paragraph)?",
     "a": "Sentence 4",
     "choices": [
       "Sentence 1",
@@ -168,12 +356,12 @@
       "Sentence 3",
       "Sentence 4"
     ],
-    "ctx": "(1) Eating breakfast is very important for students. (2) First, it gives them energy. (3) Second, research shows it helps them concentrate better. (4) Coffee is a popular drink among office workers. (5) Therefore, students should never skip breakfast.",
+    "ctx": "(1) Eating breakfast is very important for high school students. (2) First, it gives them energy to start the school day. (3) Second, research shows that students who eat breakfast can concentrate better in class. (4) Coffee is a very popular drink among office workers. (5) Therefore, students should never skip breakfast.",
     "exp": "ประโยคที่ 4 พูดเรื่องกาแฟของคนทำงานออฟฟิศ ไม่เกี่ยวกับอาหารเช้าของนักเรียน"
   },
   {
     "part": "M3",
-    "q": "What type of Supporting Detail is 'research shows that...'?",
+    "q": "What type of Supporting Detail is Sentence 3 ('research shows that...')?",
     "a": "Fact / Evidence",
     "choices": [
       "Fact / Evidence",
@@ -181,6 +369,7 @@
       "Contrast",
       "Topic"
     ],
+    "ctx": "(1) Eating breakfast is very important for high school students. (2) First, it gives them energy to start the school day. (3) Second, research shows that students who eat breakfast can concentrate better in class. (4) Coffee is a very popular drink among office workers. (5) Therefore, students should never skip breakfast.",
     "exp": "research shows that... เป็นการอ้างอิงหลักฐาน/งานวิจัย (Fact / Evidence)"
   },
   {
@@ -193,11 +382,23 @@
       "so",
       "because"
     ],
-    "exp": "but (แต่) ใช้เชื่อมข้อความที่ขัดแย้งกัน (Contrast)"
+    "exp": "but (แต่) ใช้เชื่อมสิ่งที่ขัดแย้งหรือตรงข้ามกัน (Contrast)"
   },
   {
     "part": "M4",
-    "q": "I went to the library ________ I needed to prepare for the exam.",
+    "q": "The dormitory is small, ________ it is very clean and quiet.",
+    "a": "but",
+    "choices": [
+      "and",
+      "but",
+      "so",
+      "because"
+    ],
+    "exp": "เล็ก (ข้อจำกัด) แต่สะอาดและเงียบ (ข้อดี) ขัดแย้งกัน → ใช้ but"
+  },
+  {
+    "part": "M4",
+    "q": "I went to the library ________ I needed to prepare for the midterm exam.",
     "a": "because",
     "choices": [
       "so",
@@ -205,7 +406,7 @@
       "because",
       "and"
     ],
-    "exp": "ข้างหลังคือเหตุผล (ต้องเตรียมสอบ) → ใช้ because"
+    "exp": "ข้างหลังคือเหตุผล (ต้องเตรียมสอบกลางภาค) → ใช้ because"
   },
   {
     "part": "M4",
@@ -217,7 +418,43 @@
       "so",
       "and"
     ],
-    "exp": "ข้างหลังคือผลลัพธ์ (ไปโรงเรียนสาย) → ใช้ so"
+    "exp": "ข้างหลังคือผลลัพธ์ (มาโรงเรียนสาย) → ใช้ so"
+  },
+  {
+    "part": "M4",
+    "q": "The university campus is large ________ modern.",
+    "a": "and",
+    "choices": [
+      "and",
+      "but",
+      "so",
+      "because"
+    ],
+    "exp": "กว้างใหญ่ และ ทันสมัย ไปในทางเดียวกัน → ใช้ and"
+  },
+  {
+    "part": "M4",
+    "q": "My father likes football, ________ my mother prefers tennis.",
+    "a": "but",
+    "choices": [
+      "so",
+      "because",
+      "and",
+      "but"
+    ],
+    "exp": "ความชอบของพ่อกับแม่ต่างกัน (ขัดแย้งกัน) → ใช้ but"
+  },
+  {
+    "part": "M4",
+    "q": "She was sick yesterday, ________ she didn't attend the lecture.",
+    "a": "so",
+    "choices": [
+      "because",
+      "so",
+      "but",
+      "and"
+    ],
+    "exp": "ข้างหลังคือผลลัพธ์ (ไม่เข้าเรียน) → ใช้ so"
   },
   {
     "part": "M4",
@@ -230,6 +467,18 @@
       "Because it rained heavily, but I stayed at home."
     ],
     "exp": "ห้ามใช้ because กับ so คู่กันในประโยคเดียว และ so ต้องนำหน้าผลลัพธ์"
+  },
+  {
+    "part": "M4",
+    "q": "Complete the steps for making tea: 'First, boil the water. ________, put a tea bag in a cup. Then, pour the hot water into the cup. Finally, drink your tea.'",
+    "a": "Next",
+    "choices": [
+      "Because",
+      "But",
+      "Next",
+      "So"
+    ],
+    "exp": "ขั้นตอนถัดจาก First คือ Next (ต่อมา)"
   },
   {
     "part": "M4",

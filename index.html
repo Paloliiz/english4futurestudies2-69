@@ -53,6 +53,14 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
 .no-select { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
 .anti-cheat-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); border-radius: 12px; padding: 7px 12px; margin-bottom: 12px; font-size: 0.74rem; color: #fca5a5; }
 .anti-cheat-bar.safe { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.35); color: #6ee7b7; }
+.rem-nav-toggle { width: 100%; padding: 8px 12px; background: rgba(139,92,246,0.16); border: 1px solid rgba(139,92,246,0.45); color: #ddd6fe; border-radius: 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.rem-grid-panel { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 12px; }
+.rem-q-dot { padding: 7px 0; border-radius: 8px; border: 1.5px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text-muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; text-align: center; transition: 0.15s; }
+.rem-q-dot.answered { background: rgba(16,185,129,0.22); border-color: var(--success); color: #6ee7b7; }
+.rem-q-dot.current { border-color: var(--warning); box-shadow: 0 0 8px rgba(245,158,11,0.5); color: #fff; background: rgba(139,92,246,0.45); }
+.opt-btn.selected-ans { background: rgba(139,92,246,0.28) !important; border-color: var(--primary) !important; color: #fff; box-shadow: 0 0 12px rgba(139,92,246,0.35); }
+.rem-footer-nav { display: flex; gap: 10px; margin-top: 14px; }
+.rem-footer-nav button { flex: 1; margin-top: 0; padding: 11px; font-size: 0.88rem; }
 .rem-timer-wrap { background: rgba(255,255,255,0.1); height: 7px; border-radius: 4px; margin-bottom: 10px; overflow: hidden; }
 .rem-timer-fill { height: 100%; width: 100%; background: var(--success); transition: width 1s linear; }
 .boss-box { background: linear-gradient(135deg, rgba(239,68,68,0.18), rgba(139,92,246,0.18)); border: 2px solid var(--warning); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
@@ -156,11 +164,11 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-g
     <p class="subtitle">วิชาภาษาอังกฤษเพื่อการศึกษาต่อ 2 (อ30212)</p>
     <div class="input-group">
       <label>รหัสนักเรียน (5 หลัก)</label>
-      <input type="text" id="student-id" placeholder="ตัวอย่าง 12345" inputmode="numeric" maxlength="5">
+      <input type="text" id="student-id" placeholder="ตัวอย่าง 11699" inputmode="numeric" maxlength="5">
     </div>
     <div class="input-group">
       <label>ชื่อจริงภาษาไทย (ไม่ต้องกรอกนามสกุล)</label>
-      <input type="text" id="student-name" placeholder="ตัวอย่าง อัครเดช" autocomplete="off">
+      <input type="text" id="student-name" placeholder="ตัวอย่าง กิตติชัย" autocomplete="off">
     </div>
     <button class="btn-quest" id="btn-login" onclick="playSound('click'); handleLogin();">เริ่มการเดินทาง ⚔️</button>
   </div>
@@ -604,10 +612,10 @@ function openMidtermResult() {
       </div>
       <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.35); border-radius:14px; padding:12px; font-size:0.8rem; color:#fde68a; line-height:1.5; margin-bottom:14px;">
         <b>📌 กติกาการสอบซ่อม (เปิดระบบ Anti-Cheat 🛡️):</b><br>
-        1. ข้อสอบปรนัย <b>20 ข้อ</b> มีจับเวลาต่อข้อ ต้องผ่าน <b>80% (16/20 ข้อ)</b><br>
-        2. <b>ห้ามสลับหน้าจอ/ออกจากแอป</b> (เตือน 2 ครั้ง ครั้งที่ 3 ยุติการสอบทันที) และปิดการคัดลอกข้อความ<br>
-        3. ถึงเกณฑ์ 80% แล้วต้องผ่าน <b>🔥 คำถามวัดใจข้อสุดท้าย</b> พร้อมดูทบทวนข้อที่ตอบผิดได้ทันที<br>
-        4. ผ่านแล้วระบบบันทึก <b>"ผ่านซ่อมแล้ว ✅"</b> ให้ครูทันทีโดยไม่ต้องแคปจอส่ง
+        1. ข้อสอบปรนัย <b>40 ข้อ</b> จับเวลารวม <b>40 นาที</b> ต้องผ่าน <b>80% (32/40 ข้อ)</b><br>
+        2. มี <b>🗂️ หน้าต่างข้อ</b> ให้ย้อนกลับไปตรวจสอบหรือเปลี่ยนคำตอบได้ทุกข้อก่อนกดส่ง<br>
+        3. <b>ห้ามสลับหน้าจอ/ออกจากแอป</b> (เตือน 2 ครั้ง ครั้งที่ 3 ยุติการสอบทันที) และปิดการคัดลอกข้อความ<br>
+        4. ถึงเกณฑ์ 80% แล้วต้องผ่าน <b>🔥 คำถามวัดใจข้อสุดท้าย</b> จากนั้นระบบบันทึก <b>"ผ่านซ่อมแล้ว ✅"</b> ให้ครูทันที
       </div>
       <button class="btn-quest" id="btn-start-remedial" style="background:linear-gradient(180deg, #f59e0b, #d97706); box-shadow:0 5px 0 #b45309;" ${remainSec > 0 ? 'disabled' : ''} onclick="playSound('click'); startRemedialExam()">
         ${remainSec > 0 ? `⏳ รอสอบใหม่ในอีก ${remainSec} วินาที` : '🛠️ เข้าสู่ระบบสอบซ่อม'}
@@ -626,15 +634,21 @@ function claimMidtermBonus() {
   if (btn) { btn.disabled = true; btn.innerText = "ได้รับ 🛡️ โล่กันพลาด +1 แล้ว ✓"; }
 }
 
-let remState = { questions: [], idx: 0, correct: 0, wrongList: [], active: false, tabSwitches: 0, lastBlurAt: 0 };
+let remState = { questions: [], answers: [], idx: 0, correct: 0, wrongList: [], active: false, tabSwitches: 0, lastBlurAt: 0, navOpen: false };
 let remTimerInterval = null;
-let remTimeLeft = 25;
-let remMaxTime = 25;
+let remTotalSec = 40 * 60; // จับเวลารวม 40 นาที (2,400 วินาที)
+
+function formatMMSS(sec) {
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
 
 function handleRemedialViolation() {
   if (!remState.active) return;
   const now = Date.now();
-  if (now - remState.lastBlurAt < 1500) return; // ป้องกันการนับซ้ำจาก blur + visibilitychange พร้อมกัน
+  if (now - remState.lastBlurAt < 1500) return;
   remState.lastBlurAt = now;
   remState.tabSwitches++;
   playSound('wrong');
@@ -647,7 +661,6 @@ function handleRemedialViolation() {
 
   if (remState.tabSwitches >= 3) {
     stopRemedialAntiCheat();
-    clearInterval(remTimerInterval);
     localStorage.setItem(`rem_cd_${currentStudent.id}`, String(Date.now() + 120000));
     $("rem-badge").innerText = "🚨 ยุติการสอบซ่อม";
     $("remedial-body").innerHTML = `
@@ -681,40 +694,39 @@ function stopRemedialAntiCheat() {
   window.removeEventListener('blur', onRemWindowBlur);
 }
 
-function startRemedialTimer(duration) {
+function startRemedialTotalTimer() {
   clearInterval(remTimerInterval);
-  remMaxTime = remTimeLeft = duration;
-  const bar = $("rem-timer-fill");
-  const txt = $("rem-timer-txt");
-  if (bar) { bar.style.transition = "none"; bar.style.width = "100%"; bar.style.background = "var(--success)"; setTimeout(() => { if ($("rem-timer-fill")) $("rem-timer-fill").style.transition = "width 1s linear"; }, 40); }
-  if (txt) { txt.style.color = "var(--success)"; txt.innerText = `⏱️ ${remTimeLeft}s`; }
-
+  remTotalSec = 40 * 60; // 40 นาทีรวมทั้งหมด
   remTimerInterval = setInterval(() => {
-    remTimeLeft--;
-    const b = $("rem-timer-fill"), t = $("rem-timer-txt");
-    if (b) b.style.width = `${(remTimeLeft / remMaxTime) * 100}%`;
-    if (t) t.innerText = `⏱️ ${remTimeLeft}s`;
-    if (remTimeLeft <= 5) {
-      if (b) b.style.background = "var(--danger)";
-      if (t) t.style.color = "var(--danger)";
-    } else if (remTimeLeft <= Math.ceil(remMaxTime / 3)) {
-      if (b) b.style.background = "var(--warning)";
-      if (t) t.style.color = "var(--warning)";
+    remTotalSec--;
+    const bar = $("rem-timer-fill");
+    const txt = $("rem-timer-txt");
+    if (bar) {
+      bar.style.width = `${(remTotalSec / (40 * 60)) * 100}%`;
+      if (remTotalSec <= 300) bar.style.background = "var(--danger)";
+      else if (remTotalSec <= 600) bar.style.background = "var(--warning)";
+      else bar.style.background = "var(--success)";
     }
-    if (remTimeLeft <= 0) {
+    if (txt) {
+      txt.innerText = `⏱️ เหลือเวลา ${formatMMSS(remTotalSec)}`;
+      txt.style.color = remTotalSec <= 300 ? "var(--danger)" : (remTotalSec <= 600 ? "var(--warning)" : "var(--success)");
+    }
+    if (remTotalSec <= 0) {
       clearInterval(remTimerInterval);
-      answerRemedial(-1, null); // หมดเวลา
+      alert("⏰ หมดเวลาสอบ 40 นาทีแล้ว! ระบบจะส่งคำตอบทั้งหมดที่ทำไว้ให้อัตโนมัติ");
+      gradeAndFinishRemedial();
     }
   }, 1000);
 }
 
 function buildRemedialReviewHTML() {
+  const total = remState.questions.length;
   if (!remState.wrongList || remState.wrongList.length === 0) {
-    return `<div style="font-size:0.82rem; color:var(--success); margin:10px 0;">🌟 ยอดเยี่ยมมาก! ไม่มีข้อที่ตอบผิดเลย (20/20)</div>`;
+    return `<div style="font-size:0.82rem; color:var(--success); margin:10px 0;">🌟 ยอดเยี่ยมมาก! ไม่มีข้อที่ตอบผิดเลย (${total}/${total})</div>`;
   }
   const itemsHtml = remState.wrongList.map((w, i) => `
     <div class="review-item">
-      <div style="color:#fff; margin-bottom:3px;"><b>${i + 1}.</b> ${w.q}</div>
+      <div style="color:#fff; margin-bottom:3px;"><b>ข้อ ${w.num}.</b> ${w.q}</div>
       <div style="color:#fca5a5;">❌ ที่ตอบ: ${w.chosen}</div>
       <div style="color:#6ee7b7;">✅ เฉลย: <b>${w.correct}</b></div>
       ${w.exp ? `<div style="color:#bae6fd; font-size:0.76rem; margin-top:2px;">💡 ${w.exp}</div>` : ''}
@@ -736,13 +748,19 @@ function toggleRemedialReview() {
 
 async function startRemedialExam() {
   switchNavTab('remedial');
-  $("remedial-body").innerHTML = `<div style="text-align:center; padding:30px; color:var(--primary);">กำลังโหลดข้อสอบซ่อม...</div>`;
+  $("remedial-body").innerHTML = `<div style="text-align:center; padding:30px; color:var(--primary);">กำลังโหลดข้อสอบซ่อม 40 ข้อ...</div>`;
   try {
     const res = await fetch(REMEDIAL_JSON_URL);
     const bank = await res.json();
-    const list = shuffleArray(bank).slice(0, 20).map(q => ({ ...q, choices: shuffleArray(q.choices) }));
-    remState = { questions: list, idx: 0, correct: 0, wrongList: [], active: false, tabSwitches: 0, lastBlurAt: 0 };
+    const list = shuffleArray(bank).slice(0, 40).map(q => ({ ...q, choices: shuffleArray(q.choices) }));
+    remState = {
+      questions: list,
+      answers: new Array(list.length).fill(null),
+      idx: 0, correct: 0, wrongList: [],
+      active: false, tabSwitches: 0, lastBlurAt: 0, navOpen: false
+    };
     startRemedialAntiCheat();
+    startRemedialTotalTimer();
     renderRemedialQuestion();
   } catch (e) {
     stopRemedialAntiCheat();
@@ -757,70 +775,136 @@ function exitRemedial() {
   }
 }
 
-function renderRemedialQuestion() {
+function toggleRemNavGrid() {
+  remState.navOpen = !remState.navOpen;
+  const grid = $("rem-grid-panel");
+  const arrow = $("rem-nav-arrow");
+  if (grid) grid.classList.toggle("hidden", !remState.navOpen);
+  if (arrow) arrow.innerText = remState.navOpen ? "ซ่อน ▴" : "เปิดดู/ข้ามข้อ ▾";
+}
+
+function jumpToRemedialQ(targetIdx) {
+  playSound('click');
+  remState.idx = targetIdx;
+  renderRemedialQuestion();
+}
+
+function selectRemedialChoice(choiceIdx) {
+  playSound('click');
   const q = remState.questions[remState.idx];
+  remState.answers[remState.idx] = q.choices[choiceIdx];
+  renderRemedialQuestion();
+}
+
+function prevRemedialQ() {
+  if (remState.idx > 0) { playSound('click'); remState.idx--; renderRemedialQuestion(); }
+}
+
+function nextRemedialQ() {
+  if (remState.idx < remState.questions.length - 1) { playSound('click'); remState.idx++; renderRemedialQuestion(); }
+}
+
+function confirmSubmitRemedial() {
+  const total = remState.questions.length;
+  const unanswered = remState.answers.filter(a => a === null).length;
+  const msg = unanswered > 0
+    ? `⚠️ คุณยังไม่ได้ทำอีก ${unanswered} ข้อ (ทำไปแล้ว ${total - unanswered}/${total} ข้อ)\nต้องการส่งข้อสอบซ่อมตอนนี้เลยหรือไม่?`
+    : `คุณทำครบทั้ง ${total} ข้อแล้ว ยืนยันการส่งข้อสอบซ่อมใช่หรือไม่?`;
+  if (confirm(msg)) {
+    playSound('click');
+    gradeAndFinishRemedial();
+  }
+}
+
+function renderRemedialQuestion() {
+  const total = remState.questions.length;
+  const q = remState.questions[remState.idx];
+  const currentAns = remState.answers[remState.idx];
+  const answeredCount = remState.answers.filter(a => a !== null).length;
   const letters = ['A', 'B', 'C', 'D'];
-  const dur = q.ctx ? 45 : 25;
-  $("rem-badge").innerText = `🛠️ สอบซ่อม • ข้อ ${remState.idx + 1}/${remState.questions.length}`;
+  const timerColor = remTotalSec <= 300 ? "var(--danger)" : (remTotalSec <= 600 ? "var(--warning)" : "var(--success)");
+
+  $("rem-badge").innerText = `🛠️ สอบซ่อม • ข้อ ${remState.idx + 1}/${total}`;
+
+  const gridButtons = remState.questions.map((_, i) => {
+    const isCur = i === remState.idx;
+    const isDone = remState.answers[i] !== null;
+    const cls = isCur ? 'current' : (isDone ? 'answered' : '');
+    return `<button class="rem-q-dot ${cls}" onclick="jumpToRemedialQ(${i})">${i + 1}</button>`;
+  }).join('');
+
   $("remedial-body").innerHTML = `
     <div id="rem-ac-bar" class="anti-cheat-bar ${remState.tabSwitches === 0 ? 'safe' : ''}">
       <span>🛡️ Anti-Cheat: ${remState.tabSwitches === 0 ? 'ปกติ (ห้ามสลับจอ/คัดลอก)' : 'ตรวจพบการสลับจอ!'}</span>
       <b>สลับจอ ${remState.tabSwitches}/3</b>
     </div>
-    <div class="rem-timer-wrap"><div id="rem-timer-fill" class="rem-timer-fill"></div></div>
+
+    <div class="rem-timer-wrap"><div id="rem-timer-fill" class="rem-timer-fill" style="width:${(remTotalSec / (40 * 60)) * 100}%; background:${timerColor};"></div></div>
     <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
       <span>หมวด: <b style="color:var(--ice);">${q.part}</b></span>
-      <span id="rem-timer-txt" style="font-weight:700; color:var(--success);">⏱️ ${dur}s</span>
-      <span>เกณฑ์: <b style="color:var(--warning);">16/20 (80%)</b></span>
+      <span id="rem-timer-txt" style="font-weight:700; color:${timerColor};">⏱️ เหลือเวลา ${formatMMSS(remTotalSec)}</span>
+      <span>เกณฑ์: <b style="color:var(--warning);">32/40 (80%)</b></span>
     </div>
-    ${q.ctx ? `<div style="font-size:0.82rem; background:rgba(0,0,0,0.3); padding:10px; border-radius:10px; color:#cbd5e1; line-height:1.45; max-height:140px; overflow-y:auto; margin-bottom:12px; border-left:3px solid var(--warning);">${q.ctx}</div>` : ''}
-    <div style="font-size:1.02rem; font-weight:600; line-height:1.5; margin-bottom:14px;">${q.q}</div>
+
+    <button class="rem-nav-toggle" onclick="playSound('click'); toggleRemNavGrid()">
+      <span>🗂️ หน้าต่างข้อ (ทำแล้ว ${answeredCount}/${total} ข้อ)</span>
+      <span id="rem-nav-arrow">${remState.navOpen ? 'ซ่อน ▴' : 'เปิดดู/ข้ามข้อ ▾'}</span>
+    </button>
+    <div id="rem-grid-panel" class="rem-grid-panel ${remState.navOpen ? '' : 'hidden'}">${gridButtons}</div>
+
+    ${q.ctx ? `<div style="font-size:0.82rem; background:rgba(0,0,0,0.3); padding:10px; border-radius:10px; color:#cbd5e1; line-height:1.45; max-height:150px; overflow-y:auto; margin-bottom:12px; border-left:3px solid var(--warning);">${q.ctx}</div>` : ''}
+    <div style="font-size:1.02rem; font-weight:600; line-height:1.5; margin-bottom:14px;">${remState.idx + 1}. ${q.q}</div>
+
     <div class="opt-grid" id="rem-opts">
-      ${q.choices.map((c, i) => `<button class="opt-btn" style="padding:13px 14px; font-size:0.92rem;" onclick="answerRemedial(${i}, this)"><b>${letters[i]}.</b> ${c}</button>`).join('')}
-    </div>`;
-  startRemedialTimer(dur);
+      ${q.choices.map((c, i) => `<button class="opt-btn ${currentAns === c ? 'selected-ans' : ''}" style="padding:13px 14px; font-size:0.92rem;" onclick="selectRemedialChoice(${i})"><b>${letters[i]}.</b> ${c}</button>`).join('')}
+    </div>
+
+    <div class="rem-footer-nav">
+      <button class="btn-quest" style="background:#475569; box-shadow:0 4px 0 #334155;" ${remState.idx === 0 ? 'disabled' : ''} onclick="prevRemedialQ()">⬅️ ข้อก่อนหน้า</button>
+      <button class="btn-quest" style="background:linear-gradient(180deg, var(--secondary), #2563eb); box-shadow:0 4px 0 #1d4ed8;" ${remState.idx === total - 1 ? 'disabled' : ''} onclick="nextRemedialQ()">ข้อถัดไป ➡️</button>
+    </div>
+
+    <button class="btn-quest" style="margin-top:12px; padding:12px; font-size:0.95rem; background:linear-gradient(180deg, #10b981, #059669); box-shadow:0 5px 0 #047857;" onclick="confirmSubmitRemedial()">📤 ส่งข้อสอบซ่อม (ทำแล้ว ${answeredCount}/${total} ข้อ)</button>
+  `;
 }
 
-function answerRemedial(choiceIdx, btn) {
-  clearInterval(remTimerInterval);
-  const q = remState.questions[remState.idx];
-  const chosen = choiceIdx >= 0 ? q.choices[choiceIdx] : "⏰ หมดเวลา";
-  const btns = document.querySelectorAll('#rem-opts .opt-btn');
-  btns.forEach(b => b.disabled = true);
-
-  if (chosen === q.a) {
-    if (btn) btn.classList.add('correct');
-    playSound('correct');
-    remState.correct++;
-  } else {
-    if (btn) btn.classList.add('wrong');
-    playSound('wrong');
-    btns.forEach((b, i) => { if (q.choices[i] === q.a) b.classList.add('correct'); });
-    remState.wrongList.push({ q: q.q, chosen, correct: q.a, exp: q.exp || "" });
-  }
-
-  setTimeout(() => {
-    if (!remState.active) return; // กรณีโดน Anti-Cheat ยุติการสอบระหว่างรอเปลี่ยนข้อ
-    remState.idx++;
-    if (remState.idx < remState.questions.length) renderRemedialQuestion();
-    else checkRemedialBeforeBoss();
-  }, 950);
-}
-
-function checkRemedialBeforeBoss() {
+function gradeAndFinishRemedial() {
   stopRemedialAntiCheat();
-  const pct = Math.round((remState.correct / remState.questions.length) * 100);
+  const total = remState.questions.length;
+  let correct = 0;
+  const wrongList = [];
+
+  remState.questions.forEach((q, i) => {
+    const chosen = remState.answers[i];
+    if (chosen === q.a) {
+      correct++;
+    } else {
+      wrongList.push({
+        num: i + 1,
+        q: q.q,
+        chosen: chosen || "ไม่ได้ตอบ",
+        correct: q.a,
+        exp: q.exp || ""
+      });
+    }
+  });
+
+  remState.correct = correct;
+  remState.wrongList = wrongList;
+  const pct = Math.round((correct / total) * 100);
+
   if (pct >= 80) {
     renderFinalBossQuestion(pct);
   } else {
     playSound('wrong');
     localStorage.setItem(`rem_cd_${currentStudent.id}`, String(Date.now() + 120000));
+    $("rem-badge").innerText = "❌ ผลสอบซ่อม (ยังไม่ผ่าน)";
     $("remedial-body").innerHTML = `
       <div style="text-align:center;">
         <div style="font-size:3.2rem;">😢</div>
         <h3 style="color:var(--danger); margin:8px 0;">ยังไม่ผ่านเกณฑ์ 80%</h3>
-        <h1 style="font-size:2.4rem; margin:6px 0;">${remState.correct} / 20 (${pct}%)</h1>
-        <p style="font-size:0.82rem; color:#cbd5e1;">ต้องได้อย่างน้อย <b>16 / 20 ข้อ (80%)</b> กดดูทบทวนข้อที่ตอบผิดด้านล่างก่อน แล้วค่อยมาสอบใหม่ในอีก 2 นาทีนะ!</p>
+        <h1 style="font-size:2.4rem; margin:6px 0;">${correct} / ${total} (${pct}%)</h1>
+        <p style="font-size:0.82rem; color:#cbd5e1;">ต้องได้อย่างน้อย <b>32 / 40 ข้อ (80%)</b> กดดูทบทวนข้อที่ตอบผิดด้านล่างก่อน แล้วค่อยมาสอบใหม่ในอีก 2 นาทีนะ!</p>
         ${buildRemedialReviewHTML()}
         <button class="btn-quest" style="margin-top:12px;" onclick="openMidtermResult()">กลับหน้าผลสอบ</button>
       </div>`;
@@ -829,13 +913,14 @@ function checkRemedialBeforeBoss() {
 
 function renderFinalBossQuestion(pct) {
   playSound('gacha');
+  const total = remState.questions.length;
   $("rem-badge").innerText = "🔥 คำถามวัดใจข้อสุดท้าย!";
   $("remedial-body").innerHTML = `
     <div class="boss-box">
       <div style="text-align:center; font-size:2.5rem; margin-bottom:6px;">🔥</div>
       <h3 style="margin:0 0 6px 0; text-align:center; color:var(--warning);">ด่านสุดท้าย: คำถามวัดใจ!</h3>
       <p style="font-size:0.82rem; color:#cbd5e1; text-align:center; margin:0 0 12px 0;">
-        คุณทำคะแนนสอบซ่อมได้ถึง <b style="color:var(--success);">${remState.correct}/20 (${pct}%)</b> แล้ว!<br>
+        คุณทำคะแนนสอบซ่อมได้ถึง <b style="color:var(--success);">${remState.correct}/${total} (${pct}%)</b> แล้ว!<br>
         ตอบคำถามวัดใจข้อนี้ให้ถูกต้องเพื่อปลดล็อกสถานะ <b>"ผ่านซ่อมแล้ว ✅"</b>
       </p>
       <div style="background:rgba(0,0,0,0.35); padding:14px; border-radius:12px; font-size:0.95rem; font-weight:600; margin-bottom:14px; line-height:1.5;">
@@ -858,15 +943,17 @@ async function finishBossQuestion(passedBoss, pct) {
   }
 
   playSound('victory');
+  const total = remState.questions.length;
   currentStudent.remedialPercent = pct;
   currentStudent.remedialStatus = "ผ่านซ่อมแล้ว";
   updateDashMidtermBadge();
 
+  $("rem-badge").innerText = "🎉 ผ่านซ่อมแล้ว ✅";
   $("remedial-body").innerHTML = `
     <div style="text-align:center;">
       <div style="font-size:3.5rem;">🎉</div>
       <h2 style="color:var(--success); margin:8px 0;">ผ่านซ่อมแล้ว ✅</h2>
-      <p style="font-size:0.9rem; color:#cbd5e1;">ผลสอบซ่อม: <b>${remState.correct}/20 (${pct}%)</b> + ผ่านคำถามวัดใจ</p>
+      <p style="font-size:0.9rem; color:#cbd5e1;">ผลสอบซ่อม: <b>${remState.correct}/${total} (${pct}%)</b> + ผ่านคำถามวัดใจ</p>
       <p style="font-size:0.82rem; color:var(--ice);" id="rem-sync-msg">☁️ กำลังบันทึกสถานะขึ้น Google Sheets...</p>
       ${buildRemedialReviewHTML()}
       <button class="btn-quest" style="margin-top:14px;" onclick="openMidtermResult()">ดูป้ายสถานะผลสอบ 📊</button>
@@ -883,6 +970,7 @@ async function finishBossQuestion(passedBoss, pct) {
           name: currentStudent.name,
           percent: pct,
           correct: remState.correct,
+          total: total,
           tabSwitches: remState.tabSwitches,
           passed: true
         })
