@@ -1,0 +1,226 @@
+[
+  {
+    "part": "M1",
+    "q": "Which word means 'money given to a student to help pay for their education'?",
+    "a": "scholarship",
+    "choices": [
+      "deadline",
+      "dormitory",
+      "scholarship",
+      "timetable"
+    ]
+  },
+  {
+    "part": "M1",
+    "q": "A student studying for their first university degree is called an ________.",
+    "a": "undergraduate",
+    "choices": [
+      "undergraduate",
+      "professor",
+      "lecturer",
+      "assignment"
+    ]
+  },
+  {
+    "part": "M1",
+    "q": "Choose the correct collocation: 'Students must ________ their assignments before Friday.'",
+    "a": "submit",
+    "choices": [
+      "join",
+      "pay",
+      "submit",
+      "live"
+    ]
+  },
+  {
+    "part": "M1",
+    "q": "Choose the correct collocation: 'To finish on time, you need to ________.'",
+    "a": "meet the deadline",
+    "choices": [
+      "meet the deadline",
+      "pass an exam",
+      "attend a lecture",
+      "get a degree"
+    ]
+  },
+  {
+    "part": "M1",
+    "q": "Please fill in the ________ form and send it to the university office. (apply)",
+    "a": "application",
+    "choices": [
+      "apply",
+      "applicant",
+      "application",
+      "applied"
+    ]
+  },
+  {
+    "part": "M2",
+    "q": "What is the main purpose of 'Skimming'?",
+    "a": "To read quickly to get the main idea or general overview",
+    "choices": [
+      "To find a specific phone number or date",
+      "To read quickly to get the main idea or general overview",
+      "To memorize every word",
+      "To check spelling mistakes"
+    ]
+  },
+  {
+    "part": "M2",
+    "q": "Which technique should you use to find the ticket price on a poster?",
+    "a": "Scanning",
+    "choices": [
+      "Skimming",
+      "Scanning",
+      "Summarizing",
+      "Paraphrasing"
+    ]
+  },
+  {
+    "part": "M2",
+    "q": "Where will the Burapha University Open House 2026 take place?",
+    "a": "Bangsaen Campus",
+    "choices": [
+      "Bangkok Campus",
+      "Rangsit Campus",
+      "Bangsaen Campus",
+      "Salaya Campus"
+    ],
+    "ctx": "<b>Burapha University Open House 2026</b><br>Date: Saturday, Nov 14, 2026 | Time: 8:30 AM – 4:00 PM<br>Venue: Main Auditorium, Bangsaen Campus, Chonburi<br>Fee: Free for high school students (General Public: 100 Baht)<br>Activities: 15 faculty booths, Campus tour"
+  },
+  {
+    "part": "M2",
+    "q": "How much does a Grade 12 student pay to join the Open House?",
+    "a": "Free (0 Baht)",
+    "choices": [
+      "Free (0 Baht)",
+      "100 Baht",
+      "200 Baht",
+      "500 Baht"
+    ],
+    "ctx": "<b>Burapha University Open House 2026</b><br>Date: Saturday, Nov 14, 2026 | Time: 8:30 AM – 4:00 PM<br>Venue: Main Auditorium, Bangsaen Campus, Chonburi<br>Fee: Free for high school students (General Public: 100 Baht)<br>Activities: 15 faculty booths, Campus tour"
+  },
+  {
+    "part": "M2",
+    "q": "When was Kasetsart University (KU) founded?",
+    "a": "February 2, 1943",
+    "choices": [
+      "February 2, 1917",
+      "June 27, 1934",
+      "February 2, 1943",
+      "November 14, 1943"
+    ],
+    "ctx": "<b>Kasetsart University (KU)</b><br>KU is a public university founded on February 2, 1943. It has four main campuses, with the main campus in Bangkhen, Bangkok. The university's color is green."
+  },
+  {
+    "part": "M3",
+    "q": "In a good paragraph, what is the 'Main Idea'?",
+    "a": "The most important point that the writer wants to communicate",
+    "choices": [
+      "The most important point that the writer wants to communicate",
+      "A list of random examples",
+      "A sentence not related to the topic",
+      "The longest sentence"
+    ]
+  },
+  {
+    "part": "M3",
+    "q": "Which of the following is NOT a complete sentence (cannot be a Topic Sentence)?",
+    "a": "Good university life",
+    "choices": [
+      "Reading books is a good habit.",
+      "Exercise helps reduce stress.",
+      "Good university life",
+      "Studying in a group has many benefits."
+    ]
+  },
+  {
+    "part": "M3",
+    "q": "The signal words 'For example', 'For instance', and 'such as' introduce which type of SD?",
+    "a": "Example",
+    "choices": [
+      "Reason",
+      "Order",
+      "Example",
+      "Statistic"
+    ]
+  },
+  {
+    "part": "M3",
+    "q": "Which sentence is the Irrelevant Sentence in this paragraph?",
+    "a": "Sentence 4",
+    "choices": [
+      "Sentence 1",
+      "Sentence 2",
+      "Sentence 3",
+      "Sentence 4"
+    ],
+    "ctx": "(1) Eating breakfast is very important for students. (2) First, it gives them energy. (3) Second, research shows it helps them concentrate better. (4) Coffee is a popular drink among office workers. (5) Therefore, students should never skip breakfast."
+  },
+  {
+    "part": "M3",
+    "q": "What type of Supporting Detail is 'research shows that...'?",
+    "a": "Fact / Evidence",
+    "choices": [
+      "Fact / Evidence",
+      "Example",
+      "Contrast",
+      "Topic"
+    ]
+  },
+  {
+    "part": "M4",
+    "q": "Which transition word is used to show 'Contrast' (opposite ideas)?",
+    "a": "but",
+    "choices": [
+      "and",
+      "but",
+      "so",
+      "because"
+    ]
+  },
+  {
+    "part": "M4",
+    "q": "I went to the library ________ I needed to prepare for the exam.",
+    "a": "because",
+    "choices": [
+      "so",
+      "but",
+      "because",
+      "and"
+    ]
+  },
+  {
+    "part": "M4",
+    "q": "The traffic was very bad this morning, ________ I arrived at school late.",
+    "a": "so",
+    "choices": [
+      "because",
+      "but",
+      "so",
+      "and"
+    ]
+  },
+  {
+    "part": "M4",
+    "q": "Which sentence uses transition words CORRECTLY?",
+    "a": "It rained heavily, so I stayed at home.",
+    "choices": [
+      "Because it rained heavily, so I stayed at home.",
+      "I stayed at home so it rained heavily.",
+      "It rained heavily, so I stayed at home.",
+      "Because it rained heavily, but I stayed at home."
+    ]
+  },
+  {
+    "part": "M4",
+    "q": "Which transition word should be placed at the LAST step of a process?",
+    "a": "Finally,",
+    "choices": [
+      "First,",
+      "Next,",
+      "Then,",
+      "Finally,"
+    ]
+  }
+]
